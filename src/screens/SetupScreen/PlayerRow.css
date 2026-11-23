@@ -1,0 +1,102 @@
+.player-card {
+  position: relative;
+  background: var(--surface);
+  border-radius: var(--radius-lg);
+  padding: var(--space-3);
+  box-shadow: var(--shadow-soft);
+  border: 2px solid transparent;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  text-align: center;
+  transition: border-color 0.15s ease;
+}
+
+.player-card.is-open {
+  border-color: var(--sky);
+}
+
+.player-card-remove {
+  position: absolute;
+  top: 0.4rem;
+  right: 0.4rem;
+  width: 1.6rem;
+  height: 1.6rem;
+  border-radius: 50%;
+  border: none;
+  background: var(--cream);
+  color: var(--ink-soft);
+  font-size: 0.8rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.player-card-badge {
+  position: absolute;
+  top: 0.5rem;
+  left: 0.6rem;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.8rem;
+  color: var(--ink-soft);
+}
+
+.player-card-avatar-trigger {
+  background: none;
+  border: none;
+  padding: 0;
+  border-radius: var(--radius-pill);
+  line-height: 0;
+  margin-top: var(--space-1);
+}
+
+.player-card-input {
+  width: 100%;
+  background: var(--cream);
+  border: 2px solid transparent;
+  border-radius: var(--radius-pill);
+  padding: 0.6rem 0.9rem;
+  color: var(--ink);
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-align: center;
+}
+
+.player-card-input::placeholder {
+  color: var(--ink-soft);
+  font-weight: 500;
+}
+
+.player-card-input:focus {
+  border-color: var(--sky);
+  outline: none;
+}
+
+.player-card-hint {
+  color: var(--coral);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.player-card-picker {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-2);
+  margin-top: var(--space-1);
+  padding-top: var(--space-2);
+  border-top: 2px dashed rgba(58, 53, 80, 0.15);
+  width: 100%;
+}
+
+.player-card-picker button {
+  background: none;
+  border: none;
+  padding: 0;
+  line-height: 0;
+}
+
+.player-card-picker button:disabled {
+  cursor: not-allowed;
+}

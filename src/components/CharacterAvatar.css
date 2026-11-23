@@ -1,0 +1,48 @@
+.char-avatar {
+  border-radius: var(--radius-pill);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 0 rgba(0, 0, 0, 0.18);
+  flex-shrink: 0;
+  transition: transform 0.12s ease, box-shadow 0.12s ease, opacity 0.12s ease;
+}
+
+.char-avatar-sm {
+  width: 2.2rem;
+  height: 2.2rem;
+  font-size: 1.1rem;
+}
+
+.char-avatar-md {
+  width: 3.2rem;
+  height: 3.2rem;
+  font-size: 1.7rem;
+}
+
+.char-avatar-lg {
+  width: 5.5rem;
+  height: 5.5rem;
+  font-size: 3rem;
+}
+
+.char-avatar-xl {
+  width: 8.5rem;
+  height: 8.5rem;
+  font-size: 4.6rem;
+}
+
+.char-avatar-placeholder {
+  color: var(--ink-soft);
+  font-family: var(--font-display);
+}
+
+.char-avatar.is-selected {
+  outline: 3px solid var(--grass);
+  outline-offset: 3px;
+}
+
+.char-avatar.is-muted {
+  opacity: 0.3;
+  filter: grayscale(0.6);
+}

@@ -1,0 +1,70 @@
+.about-mr-hamza {
+  background: var(--surface);
+  box-shadow: var(--shadow-soft);
+  border-radius: var(--radius-lg);
+  padding: var(--space-4);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  text-align: center;
+  max-width: 480px;
+}
+
+.about-photo-frame {
+  position: relative;
+  padding: 5px;
+  margin-bottom: 0.7rem;
+  border-radius: 50%;
+  background: conic-gradient(var(--sun), var(--pink), var(--sky), var(--grass), var(--sun));
+  box-shadow: var(--shadow-soft);
+}
+
+.about-photo {
+  display: block;
+  width: 9rem;
+  height: 9rem;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 4px solid var(--surface);
+}
+
+.about-photo-badge {
+  position: absolute;
+  bottom: -0.3rem;
+  left: 50%;
+  transform: translateX(-50%) rotate(-3deg);
+  white-space: nowrap;
+  background: var(--pink);
+  color: #fff;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 0.75rem;
+  padding: 0.3rem 0.7rem;
+  border-radius: var(--radius-pill);
+  box-shadow: 0 3px 0 var(--pink-shade);
+}
+
+.about-title {
+  font-size: 1.4rem;
+  color: var(--ink);
+}
+
+.about-bio {
+  color: var(--ink-soft);
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.about-whatsapp {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  background: var(--grass);
+  color: var(--surface);
+  font-family: var(--font-display);
+  font-weight: 600;
+  text-decoration: none;
+  padding: 0.7rem 1.4rem;
+  border-radius: var(--radius-pill);
+}

@@ -1,0 +1,110 @@
+import { useEffect } from 'react'
+import { useGameEngine } from '../../game/useGameEngine'
+import { CharacterAvatar } from '../../components/CharacterAvatar'
+import { getCharacter } from '../../content/characters'
+import { AboutFooterLink } from '../../components/AboutFooterLink'
+import { ScreenShell } from '../../components/ScreenShell'
+import { playCorrectJingle, playWrongJingle } from '../../audio/jingles'
+import './GameScreen.css'
+
+export function GameScreen({ players, selection, onFinished, onExit }) {
+  const engine = useGameEngine(players, selection)
+  const {
+    phase,
+    currentPlayer,
+    currentQuestion,
+    players: enginePlayers,
+    questionNumber,
+    totalQuestions,
+    timeLeft,
+    timePerQuestion,
+    submitAnswer,
+  } = engine
+
+  useEffect(() => {
+    if (phase === 'finished') onFinished(enginePlayers)
+  }, [phase, enginePlayers, onFinished])
+
+  useEffect(() => {
+    if (phase === 'correct') playCorrectJingle()
+    if (phase === 'wrong') playWrongJingle()
+  }, [phase])
+
+  if (phase === 'finished') return null
+
+  const progressPct = Math.round(((questionNumber - 1) / totalQuestions) * 100)
+  const timePct = Math.round((timeLeft / timePerQuestion) * 100)
+
+  return (
+    <ScreenShell className="game-screen">
+      <div className="hud-bar">
+        <button type="button" className="exit-game-btn pill-card" onClick={onExit} aria-label="Exit game">
+          ✕
+        </button>
+
+        <div className="progress-pill pill-card">
+          <span className="progress-star" aria-hidden="true">⭐</span>
+          <span className="progress-count" data-testid="progress-count">
+            {questionNumber} / {totalQuestions}
+          </span>
+          <span className="progress-track">
+            <span className="progress-fill" style={{ width: `${progressPct}%` }} />
+          </span>
+        </div>
+
+        <ul className="turn-rail pill-card" aria-label="Turn order">
+          {enginePlayers.map((p) => {
+            const isCurrent = p.id === currentPlayer.id
+            return (
+              <li key={p.id} className={`turn-rail-item ${isCurrent ? 'is-current' : ''}`}>
+                <CharacterAvatar character={getCharacter(p.characterId)} size="sm" selected={isCurrent} />
+                <span className="turn-rail-score" aria-label={`${p.name} score`}>
+                  {p.score}
+                </span>
+              </li>
+            )
+          })}
+        </ul>
+      </div>
+
+      <div className="question-card">
+        <span className="level-badge">Level {currentQuestion.difficulty}</span>
+        <p className="question-prompt" data-testid="question-prompt">
+          {currentQuestion.prompt}
+        </p>
+        <div className="timer-track" aria-hidden="true">
+          <div className={`timer-fill ${timeLeft <= 5 ? 'is-low' : ''}`} style={{ width: `${timePct}%` }} />
+        </div>
+        <span className="timer-readout" data-testid="time-left">⏱ {timeLeft}s</span>
+      </div>
+
+      <div className="current-player-banner">
+        <CharacterAvatar character={getCharacter(currentPlayer.characterId)} size="xl" />
+        <div className="player-ground-shadow" aria-hidden="true" />
+        <p className="current-player-name">{currentPlayer.name}'s turn!</p>
+      </div>
+
+      <div className="answer-grid" role="group" aria-label="Answer choices">
+        {currentQuestion.choices.map((choice, i) => (
+          <button
+            key={choice}
+            type="button"
+            className={`answer-btn answer-btn-${i % 4}`}
+            disabled={phase !== 'asking'}
+            onClick={() => submitAnswer(choice)}
+          >
+            <span className={`answer-icon answer-icon-${i % 4}`} aria-hidden="true" />
+            <span className="answer-value">{choice}</span>
+          </button>
+        ))}
+      </div>
+
+      <p className="feedback" role="status">
+        {phase === 'correct' && <span className="feedback-correct">🎉 Great job! You're amazing!</span>}
+        {phase === 'wrong' && <span className="feedback-wrong">💥 Not quite, try the next one!</span>}
+      </p>
+
+      <AboutFooterLink />
+    </ScreenShell>
+  )
+}

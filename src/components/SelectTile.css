@@ -1,0 +1,82 @@
+.select-tile {
+  position: relative;
+  background: var(--surface);
+  border: 3px solid transparent;
+  border-top: 5px solid var(--tile-accent, var(--grass));
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-soft);
+  padding: var(--space-3);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.3rem;
+  text-align: center;
+  transition: transform 0.08s ease, border-color 0.12s ease;
+  overflow: hidden;
+  min-height: 9.5rem;
+  width: 100%;
+}
+
+.select-tile.is-coming-soon {
+  background: var(--cream);
+  border-top-color: var(--ink-soft);
+  box-shadow: none;
+  cursor: not-allowed;
+}
+
+.select-tile.is-coming-soon .select-tile-badge {
+  background: var(--ink-soft);
+  opacity: 0.5;
+}
+
+.select-tile.is-coming-soon .select-tile-label,
+.select-tile.is-coming-soon .select-tile-sublabel {
+  color: var(--ink-soft);
+}
+
+.select-tile-ribbon {
+  position: absolute;
+  top: 0.6rem;
+  right: -1.9rem;
+  transform: rotate(35deg);
+  background: var(--ink-soft);
+  color: #fff;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 0.65rem;
+  padding: 0.2rem 2rem;
+  white-space: nowrap;
+}
+
+.select-tile:active {
+  transform: translateY(2px);
+}
+
+.select-tile.is-selected {
+  border-color: var(--tile-accent, var(--grass));
+}
+
+.select-tile-badge {
+  width: 2.4rem;
+  height: 2.4rem;
+  border-radius: var(--radius-pill);
+  background: var(--tile-accent, var(--grass));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.3rem;
+}
+
+.select-tile-label {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.1rem;
+  color: var(--ink);
+}
+
+.select-tile-sublabel {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--ink-soft);
+}

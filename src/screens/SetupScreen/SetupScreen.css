@@ -1,0 +1,73 @@
+.setup-header {
+  position: relative;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.setup-title {
+  font-size: clamp(2.4rem, 8vw, 3.6rem);
+  color: var(--ink);
+}
+
+.setup-title-accent {
+  color: var(--grass);
+}
+
+.setup-subtitle {
+  color: var(--ink-soft);
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+
+.player-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: var(--space-2);
+  width: 100%;
+}
+
+.player-card-add {
+  border: 2px dashed rgba(58, 53, 80, 0.25);
+  box-shadow: none;
+  justify-content: center;
+  min-height: 9rem;
+}
+
+.player-card-add-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-1);
+  color: var(--ink-soft);
+  font-family: var(--font-display);
+  font-weight: 600;
+}
+
+.player-card-add-circle {
+  width: 2.6rem;
+  height: 2.6rem;
+  border-radius: 50%;
+  background: var(--cream);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.4rem;
+  color: var(--ink-soft);
+}
+
+.continue-btn {
+  align-self: center;
+  width: 100%;
+  max-width: 320px;
+  margin-top: var(--space-2);
+}
+
+.setup-screen .about-mr-hamza {
+  align-self: center;
+  margin-top: var(--space-2);
+}

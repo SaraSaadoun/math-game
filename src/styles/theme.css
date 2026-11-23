@@ -1,0 +1,57 @@
+/*
+  Design tokens — "Sunny Meadow", vivid pass: a warm cream canvas with
+  bolder, more saturated accents and a matching darker "shade" per accent
+  (for colored bevel shadows, not a flat generic grey) so interactive
+  pieces read as chunky, glossy, poppable pieces rather than flat tiles.
+*/
+:root {
+  /* Core palette */
+  --cream: #fff8ea;      /* page background */
+  --surface: #ffffff;    /* cards / panels */
+  --ink: #332b52;        /* primary text */
+  --ink-soft: #6e6690;   /* secondary / muted text */
+
+  --grass: #2fbe7a;      /* success / correct / primary accent */
+  --grass-shade: #1f9960;
+  --sun: #ffc83d;        /* primary accent — buttons, highlights */
+  --sun-shade: #d98e1e;
+  --sun-ink: #4a3000;    /* text on sun */
+  --coral: #ff6b4a;      /* alert / wrong — warm, not harsh red */
+  --coral-shade: #d44e30;
+  --sky: #3fa9f5;        /* tertiary accent — also doubles as primary chrome blue */
+  --sky-shade: #2b82c2;
+  --pink: #ff5c93;       /* quaternary accent, used sparingly for variety */
+  --pink-shade: #c23d6d;
+
+  /* Character swatches — distinct, saturated, read fine on white cards */
+  --char-1: #ff5d73;
+  --char-2: #ffc247;
+  --char-3: #35d0a8;
+  --char-4: #4fb6ff;
+  --char-5: #c792ff;
+  --char-6: #ff9a56;
+  --char-7: #6ee7e7;
+  --char-8: #ff7ab8;
+
+  /* Type */
+  --font-display: 'Fredoka', system-ui, sans-serif;
+  --font-body: 'Nunito', system-ui, sans-serif;
+
+  /* Radii & shadows */
+  --radius-sm: 10px;
+  --radius-md: 18px;
+  --radius-lg: 28px;
+  --radius-pill: 999px;
+  --shadow-soft: 0 10px 30px rgba(51, 43, 82, 0.14);
+  --shadow-pop: 0 5px 0 rgba(51, 43, 82, 0.18);
+  --sheen: linear-gradient(180deg, rgba(255, 255, 255, 0.4), rgba(255, 255, 255, 0) 55%);
+  --surface-translucent: rgba(255, 255, 255, 0.92);
+
+  /* Spacing scale */
+  --space-1: 0.4rem;
+  --space-2: 0.8rem;
+  --space-3: 1.2rem;
+  --space-4: 1.8rem;
+  --space-5: 2.6rem;
+  --space-6: 3.6rem;
+}
