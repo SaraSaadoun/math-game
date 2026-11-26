@@ -1,0 +1,90 @@
+.pager-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+}
+
+/* A clear/transparent bar — no card chrome around it — that can span the
+   same width as the grid above it (e.g. .player-grid-pager) instead of just
+   hugging its own content width. */
+.pager-controls.player-grid-pager {
+  justify-content: space-between;
+}
+
+/* 44x44 is the touch-target minimum for a kids' game (audit P3-1). A solid
+   brand-colored circle, not a bare glyph — the plain transparent/outline
+   version read as too faint to notice, let alone tap. */
+.pager-arrow {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: none;
+  border-radius: 50%;
+  background: var(--brand-gradient-btn);
+  box-shadow: 0 3px 0 var(--brand-gradient-shade);
+  color: #fff;
+  font-size: 1.4rem;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+  transition: transform 0.08s ease, box-shadow 0.08s ease, opacity 0.12s ease;
+}
+
+.pager-arrow:hover:not(:disabled) {
+  transform: translateY(-1px);
+}
+
+.pager-arrow:active:not(:disabled) {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 var(--brand-gradient-shade);
+}
+
+.pager-arrow:disabled {
+  background: var(--border-soft);
+  box-shadow: none;
+  color: var(--ink-soft);
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+[data-theme='dark'] .pager-arrow:disabled {
+  /* The default dimmed opacity nearly vanished against the dark surface
+     (audit P2-14) — dark mode needs a stronger floor. */
+  opacity: 0.85;
+}
+
+.pager-dots {
+  display: flex;
+  align-items: center;
+  gap: 0.2rem;
+}
+
+.pager-dot {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+.pager-dot span {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: var(--border-soft);
+  transition: width 0.15s ease, background 0.15s ease;
+}
+
+.pager-dot.is-active span {
+  background: var(--brand-gradient-btn);
+  width: 1.1rem;
+  border-radius: var(--radius-pill);
+}

@@ -1,21 +1,14 @@
-import { useState } from 'react'
-import { Modal } from './Modal'
-import { AboutMrHamza } from './AboutMrHamza'
-import mrHamzaPhoto from '../assets/mr-hamza.webp'
 import './AboutFooterLink.css'
 
+/**
+ * A quiet hint, not a button — About Mr Hamza itself lives in the header's
+ * ☰ menu (see AppHeader) so it isn't duplicated as a modal trigger on every
+ * screen.
+ */
 export function AboutFooterLink() {
-  const [open, setOpen] = useState(false)
-
   return (
-    <>
-      <button type="button" className="about-footer-link pill-card" onClick={() => setOpen(true)}>
-        <img className="about-footer-link-photo" src={mrHamzaPhoto} alt="" aria-hidden="true" />
-        About Mr Hamza
-      </button>
-      <Modal open={open} onClose={() => setOpen(false)} title="About Mr Hamza">
-        <AboutMrHamza />
-      </Modal>
-    </>
+    <p className="about-footer-link">
+      Need Mr Hamza? Find "About Mr Hamza" in the ☰ menu.
+    </p>
   )
 }

@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400" role="img" aria-label="Minus, a calm, happy blue minus sign character waving">
+<defs><clipPath id="minus-clip"><rect x="50" y="150" width="300" height="100" rx="50"/></clipPath></defs>
+<path d="M62,205 Q38,226 32,250" fill="none" stroke="#332b52" stroke-width="30" stroke-linecap="round"/>
+<path d="M62,205 Q38,226 32,250" fill="none" stroke="#3fa9f5" stroke-width="18" stroke-linecap="round"/>
+<circle cx="30" cy="256" r="16" fill="#ffffff" stroke="#332b52" stroke-width="6"/>
+<path d="M338,195 Q362,172 368,146" fill="none" stroke="#332b52" stroke-width="30" stroke-linecap="round"/>
+<path d="M338,195 Q362,172 368,146" fill="none" stroke="#3fa9f5" stroke-width="18" stroke-linecap="round"/>
+<circle cx="370" cy="140" r="16" fill="#ffffff" stroke="#332b52" stroke-width="6"/>
+<path d="M165,245 L160,298" fill="none" stroke="#332b52" stroke-width="30" stroke-linecap="round"/>
+<path d="M165,245 L160,298" fill="none" stroke="#2b82c2" stroke-width="18" stroke-linecap="round"/>
+<path d="M235,245 L240,298" fill="none" stroke="#332b52" stroke-width="30" stroke-linecap="round"/>
+<path d="M235,245 L240,298" fill="none" stroke="#2b82c2" stroke-width="18" stroke-linecap="round"/>
+<ellipse cx="152" cy="310" rx="26" ry="14" fill="#ffc83d" stroke="#332b52" stroke-width="6"/>
+<ellipse cx="144" cy="305" rx="8" ry="4" fill="#ffffff" opacity="0.7"/>
+<ellipse cx="248" cy="310" rx="26" ry="14" fill="#ffc83d" stroke="#332b52" stroke-width="6"/>
+<ellipse cx="240" cy="305" rx="8" ry="4" fill="#ffffff" opacity="0.7"/>
+<rect x="50" y="150" width="300" height="100" rx="50" fill="#332b52" stroke="#332b52" stroke-width="14"/>
+<rect x="50" y="150" width="300" height="100" rx="50" fill="#2b82c2"/>
+<g clip-path="url(#minus-clip)"><rect x="43" y="143" width="300" height="100" rx="50" fill="#3fa9f5"/></g>
+<ellipse cx="100" cy="170" rx="30" ry="8" fill="#ffffff" opacity="0.6" transform="rotate(-8 100 170)"/>
+<g transform="translate(200,196)">
+<path d="M-32,2 Q-22,-12 -12,2" fill="none" stroke="#332b52" stroke-width="6" stroke-linecap="round"/>
+<path d="M12,2 Q22,-12 32,2" fill="none" stroke="#332b52" stroke-width="6" stroke-linecap="round"/>
+<ellipse cx="-42" cy="16" rx="10" ry="6" fill="#ff5c93" opacity="0.5"/>
+<ellipse cx="42" cy="16" rx="10" ry="6" fill="#ff5c93" opacity="0.5"/>
+<path d="M-12,14 Q0,30 12,14 Z" fill="#332b52" stroke="#332b52" stroke-width="4" stroke-linejoin="round"/>
+</g>
+</svg>

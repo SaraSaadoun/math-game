@@ -1,0 +1,173 @@
+.settings-modal {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(0.3rem, 1.6vh, var(--space-3));
+  text-align: center;
+}
+
+.settings-modal-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.settings-modal-body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(0.3rem, 1.6vh, var(--space-3));
+  width: 100%;
+}
+
+.settings-modal-footer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  width: 100%;
+}
+
+/* Short/landscape screens: settings on the left, play action on the right,
+   instead of one tall stack (audit P1-14). */
+@media (max-height: 500px) {
+  .settings-modal {
+    flex-direction: row;
+    align-items: flex-start;
+    text-align: left;
+    gap: var(--space-4);
+  }
+
+  .settings-modal-header {
+    align-items: flex-start;
+    flex: 1;
+    text-align: left;
+  }
+
+  .settings-modal-body {
+    flex: 1;
+  }
+
+  .settings-modal-footer {
+    flex: 1;
+    align-self: center;
+  }
+
+  .settings-row,
+  .difficulty-pills,
+  .settings-modal-play {
+    max-width: none;
+  }
+}
+
+.settings-modal-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  background: var(--cream);
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(0.82rem, 2vh, 0.9rem);
+  padding: clamp(0.2rem, 1vh, 0.35rem) 0.9rem;
+  border-radius: var(--radius-pill);
+}
+
+.settings-modal-title {
+  font-size: clamp(1.1rem, 3.5vh, 1.5rem);
+  color: var(--ink);
+}
+
+.settings-modal-subtitle {
+  margin-top: -0.3rem;
+  color: var(--ink-soft);
+  font-weight: 600;
+  font-size: clamp(0.82rem, 2vh, 0.9rem);
+}
+
+.settings-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  width: 100%;
+  max-width: 320px;
+}
+
+.settings-row-label {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-family: var(--font-display);
+  font-weight: 600;
+  color: var(--ink);
+  font-size: 0.95rem;
+}
+
+.settings-stepper {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.settings-stepper button {
+  width: clamp(2.2rem, 4vh, 2.75rem);
+  height: clamp(2.2rem, 4vh, 2.75rem);
+  border-radius: 50%;
+  border: none;
+  background: var(--brand-gradient-btn);
+  color: #fff;
+  font-weight: 700;
+  font-size: 1.1rem;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.settings-stepper button:disabled {
+  opacity: 1;
+  background: var(--cream);
+  color: var(--ink-soft);
+  cursor: not-allowed;
+}
+
+.settings-stepper-value {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.1rem;
+  color: var(--ink);
+  min-width: 2.5ch;
+  text-align: center;
+}
+
+.difficulty-pills {
+  display: flex;
+  gap: 0.3rem;
+  background: var(--cream);
+  padding: 0.3rem;
+  border-radius: var(--radius-pill);
+  width: 100%;
+  max-width: 320px;
+}
+
+.difficulty-pills button {
+  flex: 1;
+  border: none;
+  background: transparent;
+  color: var(--ink-soft);
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(0.82rem, 2.2vh, 0.9rem);
+  padding: clamp(0.3rem, 1.4vh, 0.5rem) 0.4rem;
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+}
+
+.difficulty-pills button.is-selected {
+  background: var(--brand-gradient-btn);
+  color: #fff;
+}
+
+.settings-modal-play {
+  width: 100%;
+  max-width: 320px;
+}

@@ -16,7 +16,7 @@
   padding: 5px;
   margin-bottom: 0.7rem;
   border-radius: 50%;
-  background: conic-gradient(var(--sun), var(--pink), var(--sky), var(--grass), var(--sun));
+  background: conic-gradient(var(--brand-violet), var(--brand-pink), var(--brand-orange), var(--brand-violet));
   box-shadow: var(--shadow-soft);
 }
 
@@ -35,14 +35,14 @@
   left: 50%;
   transform: translateX(-50%) rotate(-3deg);
   white-space: nowrap;
-  background: var(--pink);
+  background: var(--brand-gradient-btn);
   color: #fff;
   font-family: var(--font-display);
   font-weight: 600;
-  font-size: 0.75rem;
+  font-size: 0.85rem;
   padding: 0.3rem 0.7rem;
   border-radius: var(--radius-pill);
-  box-shadow: 0 3px 0 var(--pink-shade);
+  box-shadow: 0 3px 0 var(--brand-gradient-shade);
 }
 
 .about-title {

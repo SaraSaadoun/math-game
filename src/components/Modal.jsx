@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react'
+import { createPortal } from 'react-dom'
 import './Modal.css'
 
 const FOCUSABLE_SELECTOR =
@@ -34,12 +35,17 @@ export function Modal({ open, onClose, title, children }) {
   }, [open, onClose])
 
   useEffect(() => {
-    if (open && panelRef.current) panelRef.current.focus()
+    // Focus the first real control inside the panel, not the panel itself —
+    // focusing the panel drew a visible focus ring around the whole modal,
+    // which read as a rendering glitch (see plans/UI-UX-AUDIT-v3.1.md P2-8).
+    if (!open || !panelRef.current) return
+    const first = panelRef.current.querySelector(FOCUSABLE_SELECTOR)
+    first?.focus()
   }, [open])
 
   if (!open) return null
 
-  return (
+  return createPortal(
     <div className="modal-backdrop" onClick={onClose}>
       <div
         className="modal-panel"
@@ -47,7 +53,6 @@ export function Modal({ open, onClose, title, children }) {
         aria-modal="true"
         aria-label={title}
         ref={panelRef}
-        tabIndex={-1}
         onClick={(e) => e.stopPropagation()}
       >
         <button type="button" className="modal-close" aria-label="Close" onClick={onClose}>
@@ -55,6 +60,7 @@ export function Modal({ open, onClose, title, children }) {
         </button>
         {children}
       </div>
-    </div>
+    </div>,
+    document.body,
   )
 }

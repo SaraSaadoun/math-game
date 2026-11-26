@@ -9,32 +9,40 @@
 }
 
 .char-avatar-sm {
-  width: 2.2rem;
-  height: 2.2rem;
-  font-size: 1.1rem;
+  width: clamp(1.95rem, 4.4vh, 2.4rem);
+  height: clamp(1.95rem, 4.4vh, 2.4rem);
+  font-size: clamp(0.9rem, 2vh, 1.1rem);
 }
 
 .char-avatar-md {
-  width: 3.2rem;
-  height: 3.2rem;
-  font-size: 1.7rem;
+  width: clamp(2.6rem, 6.6vh, 3.5rem);
+  height: clamp(2.6rem, 6.6vh, 3.5rem);
+  font-size: clamp(1.3rem, 3vh, 1.7rem);
 }
 
 .char-avatar-lg {
-  width: 5.5rem;
-  height: 5.5rem;
-  font-size: 3rem;
+  width: clamp(3.5rem, 9.8vh, 6rem);
+  height: clamp(3.5rem, 9.8vh, 6rem);
+  font-size: clamp(1.8rem, 5vh, 3rem);
 }
 
 .char-avatar-xl {
-  width: 8.5rem;
-  height: 8.5rem;
-  font-size: 4.6rem;
+  width: clamp(2.6rem, 12vh, 9.2rem);
+  height: clamp(2.6rem, 12vh, 9.2rem);
+  font-size: clamp(1.3rem, 6vh, 4.6rem);
 }
 
 .char-avatar-placeholder {
   color: var(--ink-soft);
   font-family: var(--font-display);
+}
+
+.char-avatar-img {
+  width: 82%;
+  height: 82%;
+  object-fit: contain;
+  display: block;
+  margin: auto;
 }
 
 .char-avatar.is-selected {

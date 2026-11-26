@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="150 120 500 640" width="500" height="640" role="img" aria-label="Astro, a cute astronaut mascot waving while flying on a small rocket">
+<defs>
+<linearGradient id="astro-visor" x1="0" y1="0" x2="0.6" y2="1"><stop offset="0" stop-color="#2a2345"/><stop offset="0.7" stop-color="#332b52"/><stop offset="1" stop-color="#4d4378"/></linearGradient>
+<linearGradient id="astro-rocket" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ff9f89"/><stop offset="0.55" stop-color="#ff6b4a"/><stop offset="1" stop-color="#cc563b"/></linearGradient>
+<linearGradient id="astro-trim" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#82c7f9"/><stop offset="1" stop-color="#3fa9f5"/></linearGradient>
+<linearGradient id="astro-flame" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff3c4"/><stop offset="0.35" stop-color="#ffc83d"/><stop offset="0.8" stop-color="#ff6b4a"/><stop offset="1" stop-color="#ff6b4a" stop-opacity="0"/></linearGradient>
+<clipPath id="astro-helmet-clip"><circle cx="440" cy="290" r="150"/></clipPath>
+<clipPath id="astro-body-clip"><path d="M354,425 C340,490 350,548 398,568 L482,568 C530,548 540,490 526,425 Z"/></clipPath>
+</defs>
+<g id="astro" transform="rotate(-10 440 450)">
+
+<g id="astro-flame-group">
+<path d="M312,576 C306,614 318,656 330,712 C342,656 354,614 348,576 Z" fill="url(#astro-flame)"/>
+<path d="M320,576 C318,600 324,628 330,656 C336,628 342,600 340,576 Z" fill="#fff8ea" opacity="0.9"/>
+</g>
+
+<g id="astro-rocket-group">
+<path d="M306,528 L282,572 Q282,578 290,576 L308,566 Z" fill="#cc563b" stroke="#332b52" stroke-width="6" stroke-linejoin="round"/>
+<path d="M354,528 L378,572 Q378,578 370,576 L352,566 Z" fill="#cc563b" stroke="#332b52" stroke-width="6" stroke-linejoin="round"/>
+<rect x="312" y="560" width="36" height="18" rx="5" fill="#6e6690" stroke="#332b52" stroke-width="6"/>
+<path d="M330,432 C354,452 360,500 358,566 L302,566 C300,500 306,452 330,432 Z" fill="url(#astro-rocket)" stroke="#332b52" stroke-width="6" stroke-linejoin="round"/>
+<rect x="303" y="530" width="54" height="10" fill="#ffc83d"/>
+<circle cx="330" cy="496" r="12" fill="url(#astro-trim)" stroke="#332b52" stroke-width="5"/>
+<circle cx="326" cy="492" r="3.5" fill="#ffffff"/>
+</g>
+
+<g id="astro-legs">
+<rect x="372" y="540" width="64" height="104" rx="32" fill="#ffffff"/>
+<path d="M376,606 L432,606 L432,612 Q432,644 404,644 Q376,644 376,612 Z" fill="#e8e4f3"/>
+<rect x="374" y="596" width="60" height="12" fill="url(#astro-trim)"/>
+<rect x="372" y="540" width="64" height="104" rx="32" fill="none" stroke="#332b52" stroke-width="7"/>
+<rect x="448" y="540" width="64" height="88" rx="32" fill="#ffffff"/>
+<path d="M452,590 L508,590 L508,596 Q508,628 480,628 Q452,628 452,596 Z" fill="#e8e4f3"/>
+<rect x="450" y="580" width="60" height="12" fill="url(#astro-trim)"/>
+<rect x="448" y="540" width="64" height="88" rx="32" fill="none" stroke="#332b52" stroke-width="7"/>
+</g>
+
+<g id="astro-body">
+<path d="M354,425 C340,490 350,548 398,568 L482,568 C530,548 540,490 526,425 Z" fill="#e8e4f3"/>
+<g clip-path="url(#astro-body-clip)"><ellipse cx="420" cy="470" rx="110" ry="100" fill="#ffffff"/></g>
+<path d="M354,425 C340,490 350,548 398,568 L482,568 C530,548 540,490 526,425 Z" fill="none" stroke="#332b52" stroke-width="7" stroke-linejoin="round"/>
+<path d="M352,532 Q440,556 528,532" fill="none" stroke="#332b52" stroke-width="5" stroke-linecap="round" opacity="0.25"/>
+<rect x="404" y="466" width="72" height="44" rx="12" fill="#f4f1fa" stroke="#332b52" stroke-width="6"/>
+<circle cx="425" cy="488" r="9" fill="url(#astro-trim)" stroke="#332b52" stroke-width="3"/>
+<circle cx="447" cy="488" r="5.5" fill="#ffc83d" stroke="#332b52" stroke-width="2.5"/>
+<circle cx="463" cy="488" r="5.5" fill="#ff6b4a" stroke="#332b52" stroke-width="2.5"/>
+</g>
+
+<g id="astro-arm-rest">
+<path d="M520,450 Q566,470 574,520" fill="none" stroke="#332b52" stroke-width="64" stroke-linecap="round"/>
+<path d="M520,450 Q566,470 574,520" fill="none" stroke="#ffffff" stroke-width="50" stroke-linecap="round"/>
+<path d="M546,462 Q572,480 582,514" fill="none" stroke="#e8e4f3" stroke-width="12" stroke-linecap="round"/>
+<ellipse cx="557" cy="553" rx="10" ry="16" fill="#ffffff" stroke="#332b52" stroke-width="6" transform="rotate(25 557 553)"/>
+<ellipse cx="579" cy="552" rx="27" ry="30" fill="#ffffff" stroke="#332b52" stroke-width="7" transform="rotate(9 579 552)"/>
+<path d="M566,570 Q582,578 596,566" fill="none" stroke="#e8e4f3" stroke-width="6" stroke-linecap="round"/>
+<line x1="554" y1="523" x2="594" y2="517" stroke="#332b52" stroke-width="30" stroke-linecap="round"/>
+<line x1="554" y1="523" x2="594" y2="517" stroke="url(#astro-trim)" stroke-width="18" stroke-linecap="round"/>
+</g>
+
+<g id="astro-arm-wave">
+<path d="M362,452 Q296,456 266,400" fill="none" stroke="#332b52" stroke-width="64" stroke-linecap="round"/>
+<path d="M362,452 Q296,456 266,400" fill="none" stroke="#ffffff" stroke-width="50" stroke-linecap="round"/>
+<path d="M342,466 Q300,466 278,428" fill="none" stroke="#e8e4f3" stroke-width="12" stroke-linecap="round"/>
+<ellipse cx="274" cy="360" rx="10" ry="17" fill="#ffffff" stroke="#332b52" stroke-width="6" transform="rotate(32 274 360)"/>
+<ellipse cx="251" cy="370" rx="28" ry="33" fill="#ffffff" stroke="#332b52" stroke-width="7" transform="rotate(-28 251 370)"/>
+<path d="M236,350 Q244,364 248,380" fill="none" stroke="#e8e4f3" stroke-width="5" stroke-linecap="round"/>
+<path d="M249,346 Q256,358 259,372" fill="none" stroke="#e8e4f3" stroke-width="5" stroke-linecap="round"/>
+<line x1="248" y1="409" x2="284" y2="391" stroke="#332b52" stroke-width="30" stroke-linecap="round"/>
+<line x1="248" y1="409" x2="284" y2="391" stroke="url(#astro-trim)" stroke-width="18" stroke-linecap="round"/>
+<path d="M206,318 Q196,340 204,362" fill="none" stroke="#3fa9f5" stroke-width="6" stroke-linecap="round" opacity="0.8"/>
+<path d="M186,310 Q172,340 184,372" fill="none" stroke="#3fa9f5" stroke-width="6" stroke-linecap="round" opacity="0.45"/>
+</g>
+
+<g id="astro-head">
+<rect x="270" y="252" width="40" height="84" rx="20" fill="url(#astro-trim)" stroke="#332b52" stroke-width="7"/>
+<rect x="570" y="252" width="40" height="84" rx="20" fill="url(#astro-trim)" stroke="#332b52" stroke-width="7"/>
+<circle cx="440" cy="290" r="150" fill="#e8e4f3"/>
+<g clip-path="url(#astro-helmet-clip)"><circle cx="420" cy="268" r="146" fill="#ffffff"/></g>
+<circle cx="440" cy="290" r="150" fill="none" stroke="#332b52" stroke-width="7"/>
+<path d="M326,300 C326,232 380,200 452,200 C524,200 566,236 566,296 C566,362 516,392 446,392 C376,392 326,362 326,300 Z" fill="url(#astro-visor)" stroke="#332b52" stroke-width="7"/>
+<path d="M356,288 C358,252 384,228 420,222" fill="none" stroke="#ffffff" stroke-width="14" stroke-linecap="round" opacity="0.9"/>
+<path d="M352,318 L352,320" fill="none" stroke="#ffffff" stroke-width="12" stroke-linecap="round" opacity="0.9"/>
+<ellipse cx="520" cy="240" rx="12" ry="8" fill="#ffffff" opacity="0.9" transform="rotate(30 520 240)"/>
+<circle cx="540" cy="264" r="5" fill="#ffffff" opacity="0.8"/>
+<path d="M470,372 Q520,362 542,330" fill="none" stroke="#7b6fb0" stroke-width="6" stroke-linecap="round" opacity="0.5"/>
+</g>
+
+</g>
+</svg>

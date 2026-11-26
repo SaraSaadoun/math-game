@@ -6,19 +6,29 @@
   box-sizing: border-box;
 }
 
+/* The whole app is laid out per-breakpoint to fit one viewport without
+   scrolling (see plans/UI-UX-AUDIT-v3.1.md). Long lists paginate instead of
+   overflowing (see usePager/PagerControls); sizes use clamp()s tied to vh so
+   they fluidly shrink on short viewports. `overflow-y: auto` is a safety net
+   only — if a size this wasn't tested against still overflows, the user can
+   scroll to reach it rather than content being silently cut off.
+   `overflow-x` stays hidden since nothing should ever need horizontal scroll. */
 html,
 body,
 #root {
-  min-height: 100%;
+  height: 100%;
+  overflow-x: hidden;
+  overflow-y: auto;
 }
 
 body {
   margin: 0;
   font-family: var(--font-body);
-  background: var(--cream);
+  background: var(--page-gradient);
   color: var(--ink);
   -webkit-font-smoothing: antialiased;
-  overflow-x: hidden;
+  overscroll-behavior: none;
+  transition: background 0.2s ease, color 0.2s ease;
 }
 
 h1,
@@ -58,19 +68,27 @@ ul {
 .app-shell {
   position: relative;
   z-index: 1;
-  min-height: 100vh;
+  min-height: 100dvh;
   display: flex;
   flex-direction: column;
   align-items: center;
 }
 
+/* Content width grows with the viewport instead of being capped at a
+   phone-column width on every screen (root cause #1 in the audit) — up to
+   ~1200px on laptop/desktop, where the per-screen CSS switches to wider,
+   multi-column layouts. */
+.content-width {
+  width: min(94vw, 1200px);
+}
+
 .stage {
-  width: 100%;
-  max-width: 880px;
+  flex: 1;
+  min-height: 0;
   display: flex;
   flex-direction: column;
-  gap: var(--space-4);
-  padding: var(--space-4) var(--space-3) var(--space-6);
+  gap: clamp(0.5rem, 2vh, var(--space-3));
+  padding: clamp(0.4rem, 1.5vh, var(--space-3)) 0 clamp(0.5rem, 2vh, var(--space-4));
 }
 
 /* Shared translucent "pill card" chrome — used for HUD pills, tabs, chips,

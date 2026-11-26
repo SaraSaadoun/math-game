@@ -14,21 +14,42 @@
   background: var(--surface);
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-soft);
-  padding: var(--space-4);
-  max-width: 480px;
-  width: 100%;
-  max-height: 90vh;
+  padding: clamp(0.6rem, 3vh, var(--space-4));
+  /* Scales with the viewport instead of a fixed 480px — tiny on a 2560
+     screen, too tall on a short phone landscape (audit P1-14). */
+  width: min(92vw, 520px);
+  max-height: min(94vh, 90dvh);
   overflow-y: auto;
+}
+
+@media (min-width: 1024px) {
+  .modal-panel {
+    width: min(70vw, 640px);
+  }
+}
+
+/* Short/landscape screens (e.g. phone landscape 812x375): the modal can't
+   grow tall, so let its content go two columns instead (see
+   GameSettingsModal.css .settings-modal). */
+@media (max-height: 500px) {
+  .modal-panel {
+    width: min(94vw, 760px);
+  }
 }
 
 .modal-close {
   position: absolute;
-  top: var(--space-2);
-  right: var(--space-2);
+  top: var(--space-1);
+  right: var(--space-1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
   background: transparent;
   border: none;
   font-size: 1.2rem;
   color: var(--ink-soft);
   cursor: pointer;
-  padding: 0.3rem;
+  padding: 0;
 }

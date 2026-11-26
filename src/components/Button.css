@@ -29,25 +29,28 @@
 }
 
 .btn-primary {
-  background: var(--sheen), var(--sun);
-  color: var(--sun-ink);
-  border: 3px solid rgba(255, 255, 255, 0.7);
-  box-shadow: 0 5px 0 var(--sun-shade);
+  background: var(--sheen), var(--brand-gradient-btn);
+  color: #ffffff;
+  border: 3px solid rgba(255, 255, 255, 0.4);
+  box-shadow: 0 5px 0 var(--brand-gradient-shade);
 }
 
 .btn-primary:active {
-  box-shadow: 0 1px 0 var(--sun-shade);
+  box-shadow: 0 1px 0 var(--brand-gradient-shade);
 }
 
 .btn-ghost {
   background: transparent;
   color: var(--ink-soft);
   box-shadow: none;
-  border: 2px dashed var(--ink-soft);
+  border: none;
+  padding: 0.4rem 0.6rem;
+  text-decoration: underline;
+  font-weight: 600;
 }
 
 .btn-ghost:active {
-  transform: translateY(2px);
+  transform: translateY(1px);
 }
 
 .btn-danger {
@@ -63,6 +66,6 @@
 }
 
 .btn-lg {
-  padding: 1.1rem 2.4rem;
-  font-size: 1.3rem;
+  padding: clamp(0.6rem, 2vh, 1.1rem) 2.4rem;
+  font-size: clamp(1rem, 3vh, 1.3rem);
 }

@@ -2,130 +2,22 @@
   position: fixed;
   inset: 0;
   z-index: 0;
-  background: linear-gradient(180deg, #5ec8ff 0%, #8fd9ff 45%, #c9ecff 100%);
   overflow: hidden;
+  pointer-events: none;
 }
 
-.scene-cloud {
+.scene-glow {
   position: absolute;
-  background: #ffffff;
-  border-radius: var(--radius-pill);
-  opacity: 0.9;
-  filter: blur(0.3px);
-}
-
-.scene-cloud::before,
-.scene-cloud::after {
-  content: '';
-  position: absolute;
-  background: #ffffff;
+  left: 50%;
+  bottom: -30%;
+  width: 140%;
+  aspect-ratio: 1;
+  transform: translateX(-50%);
   border-radius: 50%;
+  background: radial-gradient(circle, rgba(139, 107, 255, 0.16) 0%, rgba(255, 79, 163, 0.08) 45%, rgba(255, 255, 255, 0) 72%);
+  filter: blur(2px);
 }
 
-.scene-cloud-a {
-  top: 96px;
-  left: 4%;
-  width: 60px;
-  height: 22px;
-  animation: scene-drift 26s linear infinite;
-}
-.scene-cloud-a::before {
-  width: 32px;
-  height: 32px;
-  top: -15px;
-  left: 6px;
-}
-.scene-cloud-a::after {
-  width: 24px;
-  height: 24px;
-  top: -9px;
-  left: 30px;
-}
-
-.scene-cloud-b {
-  top: 112px;
-  right: 4%;
-  width: 50px;
-  height: 18px;
-  animation: scene-drift 32s linear infinite reverse;
-}
-
-@media (max-width: 480px) {
-  .scene-cloud-a {
-    top: 84px;
-    width: 46px;
-    height: 18px;
-  }
-  .scene-cloud-b {
-    top: 94px;
-    width: 40px;
-    height: 14px;
-  }
-}
-.scene-cloud-b::before {
-  width: 26px;
-  height: 26px;
-  top: -11px;
-  left: 4px;
-}
-.scene-cloud-b::after {
-  width: 18px;
-  height: 18px;
-  top: -7px;
-  left: 24px;
-}
-
-/* Anchored to the bottom (just above the hills) instead of the top, so it
-   never collides with a screen's heading regardless of content height. */
-.scene-cloud-c {
-  bottom: 150px;
-  left: 40%;
-  width: 56px;
-  height: 20px;
-  opacity: 0.7;
-  animation: scene-drift 40s linear infinite;
-}
-.scene-cloud-c::before {
-  width: 28px;
-  height: 28px;
-  top: -12px;
-  left: 4px;
-}
-
-@keyframes scene-drift {
-  0% {
-    transform: translateX(-20px);
-  }
-  50% {
-    transform: translateX(20px);
-  }
-  100% {
-    transform: translateX(-20px);
-  }
-}
-
-.scene-hill {
-  position: absolute;
-  left: -10%;
-  width: 120%;
-  border-radius: 50% 50% 0 0 / 100% 100% 0 0;
-}
-
-.scene-hill-back {
-  bottom: -20px;
-  height: 160px;
-  background: #4fd38a;
-  opacity: 0.85;
-}
-
-.scene-hill-front {
-  bottom: -30px;
-  height: 120px;
-  background: #35b876;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .scene-cloud {
-    animation: none;
-  }
+[data-theme='dark'] .scene-glow {
+  background: radial-gradient(circle, rgba(139, 107, 255, 0.28) 0%, rgba(255, 79, 163, 0.12) 45%, rgba(255, 255, 255, 0) 72%);
 }

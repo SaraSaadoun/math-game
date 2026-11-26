@@ -1,9 +1,9 @@
 import './CharacterAvatar.css'
 
 /**
- * Renders a character's emoji on its token color. Used for the picker grid,
- * roster rows, the turn rail, and the scoreboard — the same visual token
- * everywhere a student appears.
+ * Renders a character's mascot illustration on its token color. Used for the
+ * picker grid, roster rows, the turn rail, and the scoreboard — the same
+ * visual token everywhere a student appears.
  */
 export function CharacterAvatar({ character, size = 'md', selected = false, muted = false, ...props }) {
   const classes = ['char-avatar', `char-avatar-${size}`, selected && 'is-selected', muted && 'is-muted']
@@ -20,9 +20,7 @@ export function CharacterAvatar({ character, size = 'md', selected = false, mute
 
   return (
     <div className={classes} style={{ background: character.color }} {...props}>
-      <span role="img" aria-label={character.label}>
-        {character.emoji}
-      </span>
+      <img className="char-avatar-img" src={character.icon} alt={character.label} />
     </div>
   )
 }

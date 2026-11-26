@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400" role="img" aria-label="Plus, a cheerful green plus sign character">
+<defs><clipPath id="plus-clip"><rect x="160" y="60" width="80" height="270" rx="40"/><rect x="60" y="155" width="280" height="80" rx="40"/></clipPath></defs>
+<ellipse cx="174" cy="342" rx="24" ry="13" fill="#ff6b4a" stroke="#332b52" stroke-width="6"/>
+<ellipse cx="226" cy="342" rx="24" ry="13" fill="#ff6b4a" stroke="#332b52" stroke-width="6"/>
+<rect x="160" y="60" width="80" height="270" rx="40" fill="#332b52" stroke="#332b52" stroke-width="14"/>
+<rect x="60" y="155" width="280" height="80" rx="40" fill="#332b52" stroke="#332b52" stroke-width="14"/>
+<rect x="160" y="60" width="80" height="270" rx="40" fill="#1f9960"/>
+<rect x="60" y="155" width="280" height="80" rx="40" fill="#1f9960"/>
+<g clip-path="url(#plus-clip)">
+<rect x="153" y="53" width="80" height="270" rx="40" fill="#2fbe7a"/>
+<rect x="53" y="148" width="280" height="80" rx="40" fill="#2fbe7a"/>
+</g>
+<ellipse cx="182" cy="86" rx="7" ry="16" fill="#ffffff" opacity="0.6"/>
+<ellipse cx="88" cy="174" rx="16" ry="6" fill="#ffffff" opacity="0.6"/>
+<g transform="translate(200,190)">
+<ellipse cx="-22" cy="0" rx="9" ry="12" fill="#332b52"/>
+<ellipse cx="22" cy="0" rx="9" ry="12" fill="#332b52"/>
+<circle cx="-25" cy="-5" r="3.5" fill="#ffffff"/>
+<circle cx="19" cy="-5" r="3.5" fill="#ffffff"/>
+<ellipse cx="-42" cy="18" rx="10" ry="6" fill="#ff5c93" opacity="0.5"/>
+<ellipse cx="42" cy="18" rx="10" ry="6" fill="#ff5c93" opacity="0.5"/>
+<path d="M-15,14 Q0,36 15,14 Z" fill="#332b52" stroke="#332b52" stroke-width="4" stroke-linejoin="round"/>
+<ellipse cx="0" cy="21" rx="6" ry="3" fill="#ff8fa3"/>
+</g>
+</svg>

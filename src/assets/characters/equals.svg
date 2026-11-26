@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400" role="img" aria-label="Equals, a sunny yellow equals sign character cheering, with eyes on the top bar and a big grin on the bottom bar">
+<defs><clipPath id="equals-clip"><rect x="60" y="105" width="280" height="80" rx="40"/><rect x="60" y="212" width="280" height="80" rx="40"/></clipPath></defs>
+<path d="M72,150 Q46,128 38,100" fill="none" stroke="#332b52" stroke-width="30" stroke-linecap="round"/>
+<path d="M72,150 Q46,128 38,100" fill="none" stroke="#ffc83d" stroke-width="18" stroke-linecap="round"/>
+<circle cx="36" cy="94" r="16" fill="#ffffff" stroke="#332b52" stroke-width="6"/>
+<path d="M328,150 Q354,128 362,100" fill="none" stroke="#332b52" stroke-width="30" stroke-linecap="round"/>
+<path d="M328,150 Q354,128 362,100" fill="none" stroke="#ffc83d" stroke-width="18" stroke-linecap="round"/>
+<circle cx="364" cy="94" r="16" fill="#ffffff" stroke="#332b52" stroke-width="6"/>
+<path d="M170,288 L166,334" fill="none" stroke="#332b52" stroke-width="30" stroke-linecap="round"/>
+<path d="M170,288 L166,334" fill="none" stroke="#d98e1e" stroke-width="18" stroke-linecap="round"/>
+<path d="M230,288 L234,334" fill="none" stroke="#332b52" stroke-width="30" stroke-linecap="round"/>
+<path d="M230,288 L234,334" fill="none" stroke="#d98e1e" stroke-width="18" stroke-linecap="round"/>
+<ellipse cx="158" cy="346" rx="26" ry="14" fill="#ff6b4a" stroke="#332b52" stroke-width="6"/>
+<ellipse cx="150" cy="341" rx="8" ry="4" fill="#ffffff" opacity="0.7"/>
+<ellipse cx="242" cy="346" rx="26" ry="14" fill="#ff6b4a" stroke="#332b52" stroke-width="6"/>
+<ellipse cx="234" cy="341" rx="8" ry="4" fill="#ffffff" opacity="0.7"/>
+<rect x="60" y="105" width="280" height="80" rx="40" fill="#332b52" stroke="#332b52" stroke-width="14"/>
+<rect x="60" y="212" width="280" height="80" rx="40" fill="#332b52" stroke="#332b52" stroke-width="14"/>
+<rect x="60" y="105" width="280" height="80" rx="40" fill="#d98e1e"/>
+<rect x="60" y="212" width="280" height="80" rx="40" fill="#d98e1e"/>
+<g clip-path="url(#equals-clip)">
+<rect x="53" y="98" width="280" height="80" rx="40" fill="#ffc83d"/>
+<rect x="53" y="205" width="280" height="80" rx="40" fill="#ffc83d"/>
+</g>
+<ellipse cx="102" cy="124" rx="24" ry="7" fill="#ffffff" opacity="0.65" transform="rotate(-8 102 124)"/>
+<ellipse cx="102" cy="231" rx="24" ry="7" fill="#ffffff" opacity="0.65" transform="rotate(-8 102 231)"/>
+<ellipse cx="176" cy="145" rx="10" ry="13" fill="#332b52"/>
+<ellipse cx="224" cy="145" rx="10" ry="13" fill="#332b52"/>
+<circle cx="172" cy="140" r="4" fill="#ffffff"/>
+<circle cx="220" cy="140" r="4" fill="#ffffff"/>
+<ellipse cx="148" cy="162" rx="11" ry="6" fill="#ff6b4a" opacity="0.45"/>
+<ellipse cx="252" cy="162" rx="11" ry="6" fill="#ff6b4a" opacity="0.45"/>
+<path d="M166,234 Q200,282 234,234 Z" fill="#332b52" stroke="#332b52" stroke-width="4" stroke-linejoin="round"/>
+<ellipse cx="200" cy="252" rx="10" ry="5" fill="#ff8fa3"/>
+</svg>

@@ -1,10 +1,23 @@
 .scene-content {
   position: relative;
   z-index: 1;
+  flex: 1;
+  min-height: 0;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: var(--space-4);
+  /* Center when everything fits; on a viewport too short for that, "safe"
+     falls back to start-alignment instead of overflowing both edges and
+     clipping the top (older engines that don't understand "safe center"
+     ignore the whole declaration and keep the plain `center` above it). */
+  justify-content: center;
+  justify-content: safe center;
+  gap: clamp(0.25rem, 1.6vh, var(--space-4));
   width: 100%;
-  padding: var(--space-3) var(--space-3) var(--space-5);
+  padding: clamp(0.2rem, 1vh, var(--space-3)) var(--space-3);
+  /* `auto`, not `hidden` — on a size this wasn't tuned for, content should
+     become reachable by scrolling the screen rather than being silently cut
+     off below the fold (audit P0-3, root cause #4). */
+  overflow-y: auto;
+  overflow-x: hidden;
 }

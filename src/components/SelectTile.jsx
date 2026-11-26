@@ -10,7 +10,6 @@ export function SelectTile({ label, sublabel, icon, color, selected, comingSoon,
       disabled={comingSoon}
       {...props}
     >
-      {comingSoon && <span className="select-tile-ribbon">Coming soon</span>}
       <span className="select-tile-badge" aria-hidden="true">
         {icon ?? ''}
       </span>

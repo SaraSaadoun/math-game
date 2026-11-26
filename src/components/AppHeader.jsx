@@ -6,7 +6,7 @@ function isFullscreenActive() {
   return Boolean(document.fullscreenElement)
 }
 
-export function AppHeader({ onNavigateHome, onNavigateAbout }) {
+export function AppHeader({ onNavigateHome, onNavigateAbout, theme, onToggleTheme }) {
   const [open, setOpen] = useState(false)
   const [muted, setMutedState] = useState(() => isMuted())
   const [fullscreen, setFullscreen] = useState(() => isFullscreenActive())
@@ -53,34 +53,19 @@ export function AppHeader({ onNavigateHome, onNavigateAbout }) {
   }
 
   return (
-    <header className="app-header">
+    <header className="app-header content-width">
       <span className="app-header-title">
-        <span className="app-header-logo" aria-hidden="true">
-          🦊
-        </span>
         <span className="app-header-title-text">Mr Hamza Math Game</span>
       </span>
 
-      <nav className="app-header-nav-links" aria-label="Primary">
-        <button type="button" onClick={onNavigateHome}>
-          🏠 Home
-        </button>
-        <button type="button" onClick={onNavigateAbout}>
-          👨‍🏫 About Mr Hamza
-        </button>
-      </nav>
-
       <div className="app-header-actions">
-        <button type="button" className="app-header-icon-btn" aria-label={muted ? 'Unmute sound' : 'Mute sound'} onClick={toggleMute}>
-          {muted ? '🔇' : '🔊'}
-        </button>
         <button
           type="button"
           className="app-header-icon-btn"
-          aria-label={fullscreen ? 'Exit fullscreen' : 'Enter fullscreen'}
-          onClick={toggleFullscreen}
+          aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
+          onClick={onToggleTheme}
         >
-          {fullscreen ? '⤡' : '⤢'}
+          {theme === 'dark' ? '☀️' : '🌙'}
         </button>
 
         <div className="app-header-menu" ref={menuRef}>
@@ -111,7 +96,6 @@ export function AppHeader({ onNavigateHome, onNavigateAbout }) {
                   🏠 Home
                 </button>
               </li>
-              <li className="app-header-dropdown-divider" role="separator" />
               <li role="none">
                 <button
                   type="button"
@@ -121,7 +105,18 @@ export function AppHeader({ onNavigateHome, onNavigateAbout }) {
                     onNavigateAbout()
                   }}
                 >
-                  👨‍🏫 About Mr Hamza
+                  ℹ️ About Mr Hamza
+                </button>
+              </li>
+              <li className="app-header-dropdown-divider" role="separator" />
+              <li role="none">
+                <button type="button" role="menuitem" onClick={toggleMute}>
+                  {muted ? '🔇 Unmute sound' : '🔊 Mute sound'}
+                </button>
+              </li>
+              <li role="none">
+                <button type="button" role="menuitem" onClick={toggleFullscreen}>
+                  {fullscreen ? '⤡ Exit fullscreen' : '⤢ Fullscreen'}
                 </button>
               </li>
             </ul>

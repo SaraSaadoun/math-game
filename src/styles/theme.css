@@ -1,26 +1,48 @@
 /*
-  Design tokens — "Sunny Meadow", vivid pass: a warm cream canvas with
-  bolder, more saturated accents and a matching darker "shade" per accent
-  (for colored bevel shadows, not a flat generic grey) so interactive
-  pieces read as chunky, glossy, poppable pieces rather than flat tiles.
+  Design tokens — "Dreamy Gradient" redesign (2025): a soft violet-to-pink
+  radial page wash with crisp white cards in light mode, and a deep indigo
+  night version in dark mode. Source of truth is the approved screens
+  redesign mockup (see plans/PLAN-v3-redesign.md); these tokens were read
+  directly off that mockup's computed styles, not eyeballed.
+
+  `--ink`, `--ink-soft`, `--cream`, `--grass` and `--coral` are unchanged
+  from the previous "Sunny Meadow" palette — the redesign reuses them
+  as-is, so most components never had to change which variable they read.
 */
 :root {
+  color-scheme: light;
+
   /* Core palette */
-  --cream: #fff8ea;      /* page background */
+  --cream: #fff8ea;      /* name-tag pills, soft chip backgrounds */
   --surface: #ffffff;    /* cards / panels */
+  --surface-translucent: rgba(255, 255, 255, 0.85);
   --ink: #332b52;        /* primary text */
   --ink-soft: #6e6690;   /* secondary / muted text */
+  --border-soft: rgba(51, 43, 82, 0.14);
 
-  --grass: #2fbe7a;      /* success / correct / primary accent */
+  /* Page wash */
+  --page-gradient: radial-gradient(at 50% -10%, #f3effe 0%, #fdfbff 45%, #fff6fa 100%);
+
+  /* Brand gradient — violet -> pink -> orange. Used for gradient text and
+     every primary button/pill across the app. */
+  --brand-violet: #8b6bff;
+  --brand-pink: #ff4fa3;
+  --brand-orange: #ff9a3c;
+  --brand-gradient: linear-gradient(135deg, var(--brand-violet) 0%, var(--brand-pink) 55%, var(--brand-orange) 100%);
+  --brand-gradient-btn: linear-gradient(135deg, var(--brand-orange), var(--brand-pink));
+  --brand-gradient-shade: #d6307e;
+
+  /* Semantic accents */
+  --grass: #2fbe7a;      /* success / correct */
   --grass-shade: #1f9960;
-  --sun: #ffc83d;        /* primary accent — buttons, highlights */
+  --sun: #ffc83d;        /* secondary accent */
   --sun-shade: #d98e1e;
   --sun-ink: #4a3000;    /* text on sun */
-  --coral: #ff6b4a;      /* alert / wrong — warm, not harsh red */
+  --coral: #ff6b4a;      /* alert / wrong */
   --coral-shade: #d44e30;
-  --sky: #3fa9f5;        /* tertiary accent — also doubles as primary chrome blue */
+  --sky: #3fa9f5;        /* tertiary accent */
   --sky-shade: #2b82c2;
-  --pink: #ff5c93;       /* quaternary accent, used sparingly for variety */
+  --pink: #ff5c93;       /* quaternary accent, used sparingly */
   --pink-shade: #c23d6d;
 
   /* Character swatches — distinct, saturated, read fine on white cards */
@@ -42,10 +64,9 @@
   --radius-md: 18px;
   --radius-lg: 28px;
   --radius-pill: 999px;
-  --shadow-soft: 0 10px 30px rgba(51, 43, 82, 0.14);
+  --shadow-soft: 0 10px 30px rgba(84, 66, 166, 0.14);
   --shadow-pop: 0 5px 0 rgba(51, 43, 82, 0.18);
   --sheen: linear-gradient(180deg, rgba(255, 255, 255, 0.4), rgba(255, 255, 255, 0) 55%);
-  --surface-translucent: rgba(255, 255, 255, 0.92);
 
   /* Spacing scale */
   --space-1: 0.4rem;
@@ -54,4 +75,23 @@
   --space-4: 1.8rem;
   --space-5: 2.6rem;
   --space-6: 3.6rem;
+}
+
+/* Dark mode — deep indigo night version of the same gradient system.
+   Toggled by setting data-theme="dark" on <html> (see src/theme/useTheme.js). */
+[data-theme='dark'] {
+  color-scheme: dark;
+
+  --cream: #201a46;
+  --surface: #171333;
+  --surface-translucent: rgba(23, 19, 51, 0.85);
+  --ink: #f4f2ff;
+  --ink-soft: #a9a3d6;
+  --border-soft: rgba(244, 242, 255, 0.12);
+
+  --page-gradient: radial-gradient(at 50% -10%, #241a5e 0%, #0b0e2f 55%, #07091f 100%);
+
+  --shadow-soft: 0 10px 30px rgba(0, 0, 0, 0.45);
+  --shadow-pop: 0 5px 0 rgba(0, 0, 0, 0.4);
+  --sheen: linear-gradient(180deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0) 55%);
 }

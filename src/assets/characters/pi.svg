@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400" role="img" aria-label="Pi, a happy purple pi symbol character waving both arms">
+<defs><clipPath id="pi-clip"><rect x="70" y="90" width="260" height="90" rx="45"/></clipPath></defs>
+<path d="M84,140 Q60,120 46,94" fill="none" stroke="#332b52" stroke-width="30" stroke-linecap="round"/>
+<path d="M84,140 Q60,120 46,94" fill="none" stroke="#c792ff" stroke-width="18" stroke-linecap="round"/>
+<circle cx="44" cy="88" r="16" fill="#ffffff" stroke="#332b52" stroke-width="6"/>
+<path d="M316,140 Q340,120 354,94" fill="none" stroke="#332b52" stroke-width="30" stroke-linecap="round"/>
+<path d="M316,140 Q340,120 354,94" fill="none" stroke="#c792ff" stroke-width="18" stroke-linecap="round"/>
+<circle cx="356" cy="88" r="16" fill="#ffffff" stroke="#332b52" stroke-width="6"/>
+<path d="M150,170 Q146,250 124,298" fill="none" stroke="#332b52" stroke-width="46" stroke-linecap="round"/>
+<path d="M150,170 Q146,250 124,298" fill="none" stroke="#a46be6" stroke-width="32" stroke-linecap="round"/>
+<path d="M145,170 Q141,248 120,294" fill="none" stroke="#c792ff" stroke-width="16" stroke-linecap="round"/>
+<path d="M250,170 Q252,268 290,300" fill="none" stroke="#332b52" stroke-width="46" stroke-linecap="round"/>
+<path d="M250,170 Q252,268 290,300" fill="none" stroke="#a46be6" stroke-width="32" stroke-linecap="round"/>
+<path d="M245,170 Q247,264 284,296" fill="none" stroke="#c792ff" stroke-width="16" stroke-linecap="round"/>
+<ellipse cx="114" cy="314" rx="30" ry="16" fill="#ffc83d" stroke="#332b52" stroke-width="6"/>
+<ellipse cx="104" cy="309" rx="9" ry="4" fill="#ffffff" opacity="0.7"/>
+<ellipse cx="300" cy="312" rx="30" ry="16" fill="#ffc83d" stroke="#332b52" stroke-width="6" transform="rotate(10 300 312)"/>
+<ellipse cx="290" cy="306" rx="9" ry="4" fill="#ffffff" opacity="0.7"/>
+<rect x="70" y="90" width="260" height="90" rx="45" fill="#332b52" stroke="#332b52" stroke-width="14"/>
+<rect x="70" y="90" width="260" height="90" rx="45" fill="#a46be6"/>
+<g clip-path="url(#pi-clip)"><rect x="63" y="83" width="260" height="90" rx="45" fill="#c792ff"/></g>
+<ellipse cx="112" cy="110" rx="24" ry="8" fill="#ffffff" opacity="0.6" transform="rotate(-12 112 110)"/>
+<g transform="translate(200,128)">
+<ellipse cx="-22" cy="0" rx="9" ry="12" fill="#332b52"/>
+<ellipse cx="22" cy="0" rx="9" ry="12" fill="#332b52"/>
+<circle cx="-25" cy="-5" r="3.5" fill="#ffffff"/>
+<circle cx="19" cy="-5" r="3.5" fill="#ffffff"/>
+<ellipse cx="-42" cy="18" rx="10" ry="6" fill="#ff5c93" opacity="0.45"/>
+<ellipse cx="42" cy="18" rx="10" ry="6" fill="#ff5c93" opacity="0.45"/>
+<path d="M-15,14 Q0,36 15,14 Z" fill="#332b52" stroke="#332b52" stroke-width="4" stroke-linejoin="round"/>
+<ellipse cx="0" cy="21" rx="6" ry="3" fill="#ff8fa3"/>
+</g>
+</svg>

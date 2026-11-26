@@ -1,19 +1,13 @@
 import { describe, it, expect } from 'vitest'
 import { render, screen } from '@testing-library/react'
-import userEvent from '@testing-library/user-event'
 import { AboutFooterLink } from './AboutFooterLink'
 
 describe('AboutFooterLink', () => {
-  it('opens the About Mr Hamza modal and closes it again', async () => {
-    const user = userEvent.setup()
+  it('renders a quiet hint pointing to the header menu, not a modal trigger', () => {
     render(<AboutFooterLink />)
 
-    expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
-
-    await user.click(screen.getByRole('button', { name: 'About Mr Hamza' }))
-    expect(screen.getByRole('dialog', { name: 'About Mr Hamza' })).toBeInTheDocument()
-
-    await user.click(screen.getByRole('button', { name: 'Close' }))
+    expect(screen.getByText(/Need Mr Hamza\?/)).toBeInTheDocument()
+    expect(screen.queryByRole('button')).not.toBeInTheDocument()
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
   })
 })
