@@ -74,17 +74,45 @@ describe('SetupScreen', () => {
     expect(options[0]).toBeDisabled()
   })
 
-  it('hides Remove at the 1-player minimum and Add player at the 8-player maximum', async () => {
+  it('hides Remove at the 1-player minimum and Add player at the 6-player maximum', async () => {
     const user = userEvent.setup()
     render(<SetupScreen onContinue={vi.fn()} />)
 
     expect(screen.queryByLabelText('Remove player')).not.toBeInTheDocument()
 
-    for (let i = 0; i < 7; i++) {
+    for (let i = 0; i < 5; i++) {
       await user.click(getAddPlayerButton())
     }
 
+    // The roster paginates (4 players per page) instead of scrolling. Adding
+    // auto-jumps to the new player's page, so rewind to page 1 before
+    // counting "Remove player" buttons across every page.
     expect(screen.queryByRole('button', { name: /add player/i })).not.toBeInTheDocument()
-    expect(screen.getAllByLabelText('Remove player')).toHaveLength(8)
+    await user.click(screen.getByRole('button', { name: 'Page 1' }))
+
+    let removeCount = 0
+    for (;;) {
+      removeCount += screen.getAllByLabelText('Remove player').length
+      const nextPage = screen.queryByRole('button', { name: 'Next page' })
+      if (!nextPage || nextPage.disabled) break
+      await user.click(nextPage)
+    }
+
+    expect(removeCount).toBe(6)
+  })
+
+  it('jumps to the page holding a newly added player, so Add player is always reachable', async () => {
+    const user = userEvent.setup()
+    render(<SetupScreen onContinue={vi.fn()} />)
+
+    for (let i = 0; i < 4; i++) {
+      await user.click(getAddPlayerButton())
+    }
+
+    // 5 players now exist (4 added + the initial one); player 5 is alone on
+    // page 2, which the last add should have jumped to automatically.
+    expect(screen.getByPlaceholderText('Player 5 name')).toBeInTheDocument()
+    expect(screen.queryByPlaceholderText('Player 1 name')).not.toBeInTheDocument()
+    expect(getAddPlayerButton()).toBeInTheDocument()
   })
 })

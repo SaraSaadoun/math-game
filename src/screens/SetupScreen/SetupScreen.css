@@ -3,52 +3,124 @@
   text-align: center;
   display: flex;
   flex-direction: column;
-  gap: var(--space-2);
+  gap: clamp(0.2rem, 1vh, var(--space-2));
+}
+
+/* Astro sits *in* the hero row, not floated over the page: a real flex item
+   that claims its own width and shrinks right alongside the title's own
+   type scale. That's what makes him appear at every size (phones included)
+   with no overlap risk to design around — he's never on top of anything,
+   he's just part of the row, the same as the title text is. */
+.setup-hero {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(0.5rem, 2.5vw, 1.2rem);
+  width: 100%;
+}
+
+.setup-hero-text {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(0.2rem, 1vh, var(--space-2));
+  min-width: 0;
+}
+
+.setup-mascot {
+  flex-shrink: 0;
+  /* Tied to the viewport, same as the title's own clamp, so the two scale
+     together instead of Astro suddenly vanishing below some breakpoint. */
+  width: clamp(44px, 12vw, 130px);
+  height: auto;
+  animation: mascot-float 4.5s ease-in-out infinite;
+}
+
+@keyframes mascot-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6%);
+  }
 }
 
 .setup-title {
-  font-size: clamp(2.4rem, 8vw, 3.6rem);
+  /* Scales with width too, not just height — on a 1366px laptop the old
+     height-only clamp stalled at ~35px, a weak brand moment (audit P2-6). */
+  font-size: clamp(1.4rem, min(7vw, 7vh), 3.4rem);
   color: var(--ink);
 }
 
 .setup-title-accent {
-  color: var(--grass);
+  background: var(--brand-gradient);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
 }
 
 .setup-subtitle {
   color: var(--ink-soft);
-  font-size: 1.05rem;
+  font-size: clamp(0.75rem, 2.2vh, 1.05rem);
   font-weight: 600;
 }
 
+/* Always a 2x2, 4-space grid: one player by default, the next free space is
+   the add-player tile, and the rest stay empty until filled — instead of
+   reflowing to however many players exist. `minmax(0, 1fr)` (not a fixed px
+   track) is what makes the cards grow on a wider screen without stretching a
+   single one edge-to-edge (audit P1-3, P1-4). */
 .player-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-  gap: var(--space-2);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-auto-rows: 1fr;
+  gap: clamp(0.5rem, 1.6vh, var(--space-3));
   width: 100%;
+  max-width: 520px;
+  margin-inline: auto;
 }
 
-.player-card-add {
-  border: 2px dashed rgba(58, 53, 80, 0.25);
-  box-shadow: none;
-  justify-content: center;
-  min-height: 9rem;
+.player-slot {
+  min-height: 0;
 }
 
-.player-card-add-btn {
-  background: none;
-  border: none;
-  cursor: pointer;
+.player-slot-empty {
+  border: 2px dashed var(--border-soft);
+  border-radius: var(--radius-lg);
+  opacity: 0.5;
+}
+
+.player-slot-add {
+  display: flex;
+}
+
+.add-player-btn {
   display: flex;
   flex-direction: column;
   align-items: center;
+  justify-content: center;
   gap: var(--space-1);
+  width: 100%;
+  min-height: clamp(7rem, 20vh, 10.5rem);
+  border: 2px dashed var(--border-soft);
+  background: none;
+  border-radius: var(--radius-lg);
+  cursor: pointer;
   color: var(--ink-soft);
   font-family: var(--font-display);
   font-weight: 600;
+  font-size: 0.9rem;
+  transition: border-color 0.12s ease, color 0.12s ease;
 }
 
-.player-card-add-circle {
+.add-player-btn:hover,
+.add-player-btn:focus-visible {
+  border-color: var(--brand-violet);
+  color: var(--ink);
+}
+
+.add-player-btn-icon {
   width: 2.6rem;
   height: 2.6rem;
   border-radius: 50%;
@@ -57,17 +129,46 @@
   align-items: center;
   justify-content: center;
   font-size: 1.4rem;
+  line-height: 1;
   color: var(--ink-soft);
+}
+
+.player-grid-pager {
+  width: 100%;
+  max-width: 520px;
+  margin-inline: auto;
+}
+
+.continue-hint {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  color: var(--coral-shade);
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+.continue-hint-jump {
+  border: none;
+  background: none;
+  color: var(--sky-shade);
+  font-weight: 700;
+  font-size: 0.85rem;
+  text-decoration: underline;
+  cursor: pointer;
+  padding: 0;
 }
 
 .continue-btn {
   align-self: center;
   width: 100%;
   max-width: 320px;
-  margin-top: var(--space-2);
+  margin-top: clamp(0rem, 1vh, var(--space-2));
 }
 
-.setup-screen .about-mr-hamza {
+.setup-screen .about-footer-link {
   align-self: center;
-  margin-top: var(--space-2);
 }

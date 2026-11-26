@@ -34,6 +34,9 @@ export function PlayerRow({
         aria-label={character ? `Change character, currently ${character.label}` : 'Pick a character'}
       >
         <CharacterAvatar character={character} size="lg" />
+        <span className="player-card-edit-badge" aria-hidden="true">
+          ✎
+        </span>
       </button>
 
       <input

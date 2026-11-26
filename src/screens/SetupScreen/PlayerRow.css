@@ -2,13 +2,13 @@
   position: relative;
   background: var(--surface);
   border-radius: var(--radius-lg);
-  padding: var(--space-3);
+  padding: clamp(0.5rem, 1.6vh, var(--space-3));
   box-shadow: var(--shadow-soft);
   border: 2px solid transparent;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: var(--space-2);
+  gap: clamp(0.3rem, 1vh, var(--space-2));
   text-align: center;
   transition: border-color 0.15s ease;
 }
@@ -27,7 +27,7 @@
   border: none;
   background: var(--cream);
   color: var(--ink-soft);
-  font-size: 0.8rem;
+  font-size: 0.85rem;
   line-height: 1;
   cursor: pointer;
 }
@@ -35,14 +35,22 @@
 .player-card-badge {
   position: absolute;
   top: 0.5rem;
-  left: 0.6rem;
+  left: 0.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.4rem;
+  height: 1.4rem;
+  border-radius: 50%;
+  background: var(--cream);
   font-family: var(--font-display);
   font-weight: 700;
-  font-size: 0.8rem;
+  font-size: 0.75rem;
   color: var(--ink-soft);
 }
 
 .player-card-avatar-trigger {
+  position: relative;
   background: none;
   border: none;
   padding: 0;
@@ -51,12 +59,28 @@
   margin-top: var(--space-1);
 }
 
+.player-card-edit-badge {
+  position: absolute;
+  bottom: -2px;
+  right: -2px;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 50%;
+  background: var(--brand-gradient-btn);
+  color: #fff;
+  font-size: 0.8rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--shadow-soft);
+}
+
 .player-card-input {
   width: 100%;
   background: var(--cream);
   border: 2px solid transparent;
   border-radius: var(--radius-pill);
-  padding: 0.6rem 0.9rem;
+  padding: clamp(0.3rem, 1vh, 0.6rem) 0.9rem;
   color: var(--ink);
   font-size: 0.95rem;
   font-weight: 600;
@@ -75,7 +99,7 @@
 
 .player-card-hint {
   color: var(--coral);
-  font-size: 0.75rem;
+  font-size: 0.82rem;
   font-weight: 700;
 }
 
