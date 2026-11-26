@@ -2,11 +2,18 @@
   display: flex;
   flex-direction: column;
   align-items: center;
+  gap: var(--space-1);
+}
+
+.results-actions-secondary {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
   gap: var(--space-2);
 }
 
 .results-title {
-  font-size: clamp(2rem, 6vw, 2.8rem);
+  font-size: clamp(1.3rem, min(6vw, 5vh), 2.4rem);
   color: var(--ink);
 }
 
@@ -39,6 +46,20 @@
 
 .podium-slot-3 {
   order: 3;
+}
+
+.podium-slot-empty {
+  /* Matches a real slot's footprint so 1st stays centered (audit P1-15). */
+  flex: 1;
+  max-width: 140px;
+  box-shadow: none;
+  background: none;
+}
+
+.podium-group {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--space-2);
 }
 
 .podium-player {
@@ -94,17 +115,17 @@
   color: #fff;
   font-family: var(--font-display);
   font-weight: 600;
-  font-size: 0.7rem;
+  font-size: 0.82rem;
   padding: 0.25rem 0.6rem;
   border-radius: var(--radius-pill);
   box-shadow: 0 3px 0 rgba(0, 0, 0, 0.15);
 }
 
 .podium-rank-tag.is-first {
-  background: var(--pink);
-  box-shadow: 0 3px 0 var(--pink-shade);
+  background: var(--brand-gradient-btn);
+  box-shadow: 0 3px 0 var(--brand-gradient-shade);
   transform: rotate(-2deg);
-  font-size: 0.75rem;
+  font-size: 0.88rem;
 }
 
 .solo-card {
@@ -159,8 +180,9 @@
 .results-list-rank {
   font-family: var(--font-display);
   font-weight: 600;
+  font-size: 0.85rem;
   color: var(--ink-soft);
-  width: 1.4rem;
+  min-width: 2.2rem;
   text-align: center;
 }
 
@@ -180,6 +202,26 @@
   inset: 0;
   pointer-events: none;
   overflow: hidden;
+}
+
+/* Phones: shrink the podium so the actions below it stay on screen without
+   needing to scroll (audit P0-3). */
+@media (max-width: 480px), (max-height: 500px) {
+  .podium-slot-1 {
+    padding-top: var(--space-3);
+  }
+
+  .podium-player .char-avatar-xl {
+    width: clamp(2.2rem, 8vh, 4rem);
+    height: clamp(2.2rem, 8vh, 4rem);
+    font-size: clamp(1.2rem, 4.5vh, 2.1rem);
+  }
+
+  .podium-player .char-avatar-lg {
+    width: clamp(1.8rem, 6vh, 3rem);
+    height: clamp(1.8rem, 6vh, 3rem);
+    font-size: clamp(1rem, 3.4vh, 1.6rem);
+  }
 }
 
 .confetti-piece {

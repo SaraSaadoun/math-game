@@ -57,6 +57,31 @@ describe('ResultsScreen', () => {
     expect(screen.getByText('4 pts')).toBeInTheDocument()
   })
 
+  it('paginates the below-podium results list instead of scrolling, 3 per page', async () => {
+    const user = userEvent.setup()
+    const many = [
+      { id: 'p1', name: 'Alice', characterId: 'fox', score: 10 },
+      { id: 'p2', name: 'Bob', characterId: 'lion', score: 9 },
+      { id: 'p3', name: 'Cleo', characterId: 'frog', score: 8 },
+      { id: 'p4', name: 'Dee', characterId: 'penguin', score: 7 },
+      { id: 'p5', name: 'Eve', characterId: 'unicorn', score: 6 },
+      { id: 'p6', name: 'Fay', characterId: 'tiger', score: 5 },
+      { id: 'p7', name: 'Gio', characterId: 'dragon', score: 4 },
+    ]
+    render(<ResultsScreen players={many} onPlayAgain={vi.fn()} />)
+
+    // Ranks 4-7 (Dee, Eve, Fay, Gio) are the "rest" list, paged 3 at a time.
+    expect(screen.getByText('Dee')).toBeInTheDocument()
+    expect(screen.getByText('Eve')).toBeInTheDocument()
+    expect(screen.getByText('Fay')).toBeInTheDocument()
+    expect(screen.queryByText('Gio')).not.toBeInTheDocument()
+
+    await user.click(screen.getByRole('button', { name: 'Next page' }))
+
+    expect(screen.getByText('Gio')).toBeInTheDocument()
+    expect(screen.queryByText('Dee')).not.toBeInTheDocument()
+  })
+
   it('calls onPlayAgain when "Play again" is clicked', async () => {
     const onPlayAgain = vi.fn()
     const user = userEvent.setup()
