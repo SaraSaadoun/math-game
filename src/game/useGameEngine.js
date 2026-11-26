@@ -3,10 +3,11 @@ import { randInt } from '../content/generators/utils'
 import { pickQuestion } from '../content/questionBanks'
 import { getTopic, topicsForGrade, difficultyForGrade } from '../content/topics'
 
-const QUESTIONS_PER_PLAYER = 5
 const FEEDBACK_DELAY_MS = 900
 const TICK_MS = 1000
 export const DEFAULT_TIME_PER_QUESTION = 30
+export const DEFAULT_NUMBER_OF_QUESTIONS = 5
+export const DEFAULT_DIFFICULTY = 2
 
 function resolveTopicAndDifficulty(selection) {
   if (selection.mode === 'topic') {
@@ -15,10 +16,10 @@ function resolveTopicAndDifficulty(selection) {
   if (selection.topicId === 'mixed') {
     const topics = topicsForGrade(selection.gradeId)
     const topic = topics[randInt(0, topics.length - 1)]
-    return { topicId: topic.id, difficulty: difficultyForGrade(topic, selection.gradeId) }
+    return { topicId: topic.id, difficulty: selection.difficulty ?? difficultyForGrade(topic, selection.gradeId) }
   }
   const topic = getTopic(selection.topicId)
-  return { topicId: selection.topicId, difficulty: difficultyForGrade(topic, selection.gradeId) }
+  return { topicId: selection.topicId, difficulty: selection.difficulty ?? difficultyForGrade(topic, selection.gradeId) }
 }
 
 function drawQuestion(selection, usedPrompts) {
@@ -32,10 +33,11 @@ function makeInitialState(players, selection) {
     players: players.map((p) => ({ ...p, score: 0 })),
     turnIndex: 0,
     questionsAnswered: 0,
-    totalQuestions: players.length * QUESTIONS_PER_PLAYER,
+    totalQuestions: players.length * (selection.numberOfQuestions ?? DEFAULT_NUMBER_OF_QUESTIONS),
     currentQuestion: drawQuestion(selection, {}),
     usedPrompts: {},
     phase: 'asking',
+    selectedChoice: null,
     timeLeft: selection.timePerQuestion ?? DEFAULT_TIME_PER_QUESTION,
   }
 }
@@ -48,7 +50,7 @@ function reducer(state, action) {
       const players = state.players.map((p, i) =>
         i === state.turnIndex ? { ...p, score: p.score + (isCorrect ? 1 : 0) } : p,
       )
-      return { ...state, players, phase: isCorrect ? 'correct' : 'wrong' }
+      return { ...state, players, phase: isCorrect ? 'correct' : 'wrong', selectedChoice: action.choice }
     }
     case 'tick': {
       if (state.phase !== 'asking') return state
@@ -73,6 +75,7 @@ function reducer(state, action) {
         turnIndex: (state.turnIndex + 1) % state.players.length,
         currentQuestion: drawQuestion(action.selection, usedPrompts),
         phase: 'asking',
+        selectedChoice: null,
         timeLeft: action.selection.timePerQuestion ?? DEFAULT_TIME_PER_QUESTION,
       }
     }
@@ -115,6 +118,7 @@ export function useGameEngine(players, selection) {
     currentPlayer: state.players[state.turnIndex],
     currentQuestion: state.currentQuestion,
     phase: state.phase,
+    selectedChoice: state.selectedChoice,
     questionNumber: state.questionsAnswered + 1,
     totalQuestions: state.totalQuestions,
     timeLeft: state.timeLeft,

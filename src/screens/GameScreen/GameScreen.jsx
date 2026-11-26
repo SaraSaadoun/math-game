@@ -2,7 +2,6 @@ import { useEffect } from 'react'
 import { useGameEngine } from '../../game/useGameEngine'
 import { CharacterAvatar } from '../../components/CharacterAvatar'
 import { getCharacter } from '../../content/characters'
-import { AboutFooterLink } from '../../components/AboutFooterLink'
 import { ScreenShell } from '../../components/ScreenShell'
 import { playCorrectJingle, playWrongJingle } from '../../audio/jingles'
 import './GameScreen.css'
@@ -18,6 +17,7 @@ export function GameScreen({ players, selection, onFinished, onExit }) {
     totalQuestions,
     timeLeft,
     timePerQuestion,
+    selectedChoice,
     submitAnswer,
   } = engine
 
@@ -29,6 +29,19 @@ export function GameScreen({ players, selection, onFinished, onExit }) {
     if (phase === 'correct') playCorrectJingle()
     if (phase === 'wrong') playWrongJingle()
   }, [phase])
+
+  // Lets players on a laptop answer with the keyboard instead of only the
+  // mouse/touch (audit P3-6) — 1-4 picks the answer in that position.
+  useEffect(() => {
+    if (phase !== 'asking') return
+    function handleKeyDown(e) {
+      const index = Number(e.key) - 1
+      if (index < 0 || index >= currentQuestion.choices.length) return
+      submitAnswer(currentQuestion.choices[index])
+    }
+    document.addEventListener('keydown', handleKeyDown)
+    return () => document.removeEventListener('keydown', handleKeyDown)
+  }, [phase, currentQuestion, submitAnswer])
 
   if (phase === 'finished') return null
 
@@ -85,26 +98,50 @@ export function GameScreen({ players, selection, onFinished, onExit }) {
       </div>
 
       <div className="answer-grid" role="group" aria-label="Answer choices">
-        {currentQuestion.choices.map((choice, i) => (
-          <button
-            key={choice}
-            type="button"
-            className={`answer-btn answer-btn-${i % 4}`}
-            disabled={phase !== 'asking'}
-            onClick={() => submitAnswer(choice)}
-          >
-            <span className={`answer-icon answer-icon-${i % 4}`} aria-hidden="true" />
-            <span className="answer-value">{choice}</span>
-          </button>
-        ))}
+        {currentQuestion.choices.map((choice, i) => {
+          const isAnswered = phase !== 'asking'
+          const isCorrectChoice = choice === currentQuestion.answer
+          const isSelected = choice === selectedChoice
+          const state = !isAnswered
+            ? 'idle'
+            : isCorrectChoice
+              ? 'correct'
+              : isSelected
+                ? 'wrong'
+                : 'faded'
+          return (
+            <button
+              key={choice}
+              type="button"
+              className={`answer-btn answer-btn-${i % 4} answer-btn-${state}`}
+              disabled={isAnswered}
+              onClick={() => submitAnswer(choice)}
+            >
+              <span className={`answer-icon answer-icon-${i % 4}`} aria-hidden="true" />
+              <span className="answer-value">{choice}</span>
+              {state === 'correct' && (
+                <span className="answer-mark answer-mark-correct" aria-hidden="true">
+                  ✓
+                </span>
+              )}
+              {state === 'wrong' && (
+                <span className="answer-mark answer-mark-wrong" aria-hidden="true">
+                  ✕
+                </span>
+              )}
+            </button>
+          )
+        })}
       </div>
 
       <p className="feedback" role="status">
-        {phase === 'correct' && <span className="feedback-correct">🎉 Great job! You're amazing!</span>}
-        {phase === 'wrong' && <span className="feedback-wrong">💥 Not quite, try the next one!</span>}
+        {phase === 'correct' && (
+          <span className="feedback-correct">🎉 Great job! {currentQuestion.answer} is right.</span>
+        )}
+        {phase === 'wrong' && (
+          <span className="feedback-wrong">💪 Good try — {currentQuestion.answer} was right.</span>
+        )}
       </p>
-
-      <AboutFooterLink />
     </ScreenShell>
   )
 }

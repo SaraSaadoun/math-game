@@ -1,19 +1,22 @@
+/* HUD stays one row on every size (audit P1-10): the turn rail scrolls
+   horizontally instead of wrapping to a second row when there isn't room
+   for every player. */
 .hud-bar {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   align-items: stretch;
   justify-content: space-between;
-  gap: var(--space-2);
+  gap: clamp(0.3rem, 1vh, var(--space-2));
   width: 100%;
-  max-width: 460px;
 }
 
 .exit-game-btn {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 2.6rem;
-  height: 2.6rem;
+  flex-shrink: 0;
+  width: clamp(2.2rem, 6vh, 2.6rem);
+  height: clamp(2.2rem, 6vh, 2.6rem);
   border: none;
   border-radius: 50%;
   color: var(--ink-soft);
@@ -25,11 +28,12 @@
 .turn-rail {
   display: flex;
   align-items: center;
-  height: 2.6rem;
+  height: clamp(1.8rem, 6vh, 2.6rem);
   border-radius: var(--radius-pill);
 }
 
 .progress-pill {
+  flex-shrink: 0;
   gap: var(--space-1);
   padding: 0 0.9rem;
 }
@@ -59,20 +63,31 @@
 .progress-fill {
   position: absolute;
   inset: 0;
-  background: linear-gradient(90deg, var(--sun), var(--coral));
+  background: var(--brand-gradient-btn);
   border-radius: var(--radius-pill);
   transition: width 0.3s ease;
 }
 
 .turn-rail {
-  justify-content: center;
-  gap: var(--space-2);
+  flex: 1 1 auto;
+  min-width: 0;
+  justify-content: flex-start;
+  gap: 0.4rem;
   flex-wrap: nowrap;
-  padding: 0 0.6rem 0 0.9rem;
+  overflow-x: auto;
+  scrollbar-width: none;
+  height: auto;
+  min-height: clamp(1.8rem, 6vh, 2.6rem);
+  padding: clamp(0.15rem, 0.6vh, 0.3rem) 0.6rem;
+}
+
+.turn-rail::-webkit-scrollbar {
+  display: none;
 }
 
 .turn-rail-item {
   display: flex;
+  flex-shrink: 0;
   align-items: center;
   gap: 0.4rem;
   opacity: 0.55;
@@ -87,13 +102,14 @@
 .turn-rail-score {
   font-family: var(--font-display);
   font-weight: 700;
-  font-size: 0.85rem;
+  font-size: 0.95rem;
   color: var(--ink-soft);
-  min-width: 1ch;
+  min-width: 1.4ch;
 }
 
 .turn-rail-item.is-current .turn-rail-score {
   color: var(--ink);
+  font-size: 1.05rem;
 }
 
 .question-card {
@@ -104,11 +120,14 @@
   outline: 4px solid rgba(255, 200, 61, 0.5);
   outline-offset: -2px;
   border-radius: var(--radius-lg);
-  padding: var(--space-5) var(--space-5) var(--space-4);
+  padding: clamp(0.8rem, 3vh, var(--space-5)) var(--space-5) clamp(0.6rem, 2vh, var(--space-4));
   width: 100%;
-  max-width: 420px;
+  /* Grows with the screen instead of capping at 420px, so the question —
+     the most important thing on screen — can be the hero on wide
+     viewports (audit P1-11, P1-12). */
+  max-width: 560px;
   text-align: center;
-  margin-top: var(--space-3);
+  margin-top: clamp(0.4rem, 1.5vh, var(--space-3));
 }
 
 .level-badge {
@@ -116,25 +135,28 @@
   top: -1.1rem;
   left: 50%;
   transform: translateX(-50%) rotate(-2deg);
-  background: var(--pink);
+  background: var(--brand-gradient-btn);
   color: #fff;
   font-family: var(--font-display);
   font-weight: 600;
   font-size: 0.85rem;
   padding: 0.35rem 1rem;
   border-radius: var(--radius-pill);
-  box-shadow: 0 4px 0 var(--pink-shade);
+  box-shadow: 0 4px 0 var(--brand-gradient-shade);
   white-space: nowrap;
 }
 
 .question-prompt {
   font-family: var(--font-display);
-  font-size: clamp(2.2rem, 8vw, 3.2rem);
+  /* Scales with width as well as height, so a wide laptop screen (where
+     height is the limiting dimension) still grows the hero text instead of
+     stalling at a small max (audit P1-11). */
+  font-size: clamp(1.6rem, min(9vw, 6vh), 4rem);
   color: var(--ink);
 }
 
 .timer-track {
-  margin-top: var(--space-3);
+  margin-top: clamp(0.3rem, 1.2vh, var(--space-3));
   width: 100%;
   height: 8px;
   border-radius: var(--radius-pill);
@@ -167,7 +189,7 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: var(--space-2);
+  gap: clamp(0.2rem, 0.8vh, var(--space-2));
 }
 
 .current-player-banner .char-avatar-xl {
@@ -209,40 +231,42 @@
 .current-player-name {
   font-family: var(--font-display);
   font-weight: 600;
-  font-size: 1.2rem;
+  /* Bumped up — on multiplayer this is the key "whose turn" info
+     (audit P2-12). */
+  font-size: clamp(1rem, 3.2vh, 1.35rem);
   color: var(--ink);
-  background: rgba(255, 255, 255, 0.9);
-  padding: 0.3rem 1rem;
+  background: var(--surface-translucent);
+  padding: clamp(0.15rem, 0.8vh, 0.3rem) 1rem;
   border-radius: var(--radius-pill);
   box-shadow: var(--shadow-soft);
 }
 
+/* Always 2 columns, on every screen. A 1-column fallback on narrow phones
+   needed 4 button heights and pushed the bottom row(s) off-screen — the
+   headline bug in this audit (P0-1, P0-2): 2 columns only ever needs 2 rows. */
 .answer-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: var(--space-3);
+  gap: clamp(0.4rem, 1.4vh, var(--space-3));
   width: 100%;
-  max-width: 420px;
-}
-
-@media (max-width: 480px) {
-  .answer-grid {
-    grid-template-columns: 1fr;
-  }
+  max-width: 560px;
 }
 
 .answer-btn {
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 0.6rem;
-  border: 3px solid rgba(255, 255, 255, 0.7);
+  border: 2.4px solid var(--border-soft);
   border-radius: var(--radius-md);
-  padding: var(--space-3);
+  padding: clamp(0.4rem, 1.6vh, var(--space-3));
   font-family: var(--font-display);
   font-weight: 600;
-  font-size: 1.6rem;
-  color: var(--surface);
+  font-size: clamp(1.1rem, min(6vw, 4.5vh), 2rem);
+  color: var(--ink);
+  background: var(--surface);
+  box-shadow: 0 5px 0 var(--border-soft);
   cursor: pointer;
   transition: transform 0.08s ease, box-shadow 0.08s ease, opacity 0.15s ease;
 }
@@ -251,7 +275,17 @@
   width: 16px;
   height: 16px;
   flex-shrink: 0;
-  background: rgba(255, 255, 255, 0.85);
+  background: var(--ink-soft);
+  opacity: 0.5;
+}
+
+.answer-mark {
+  position: absolute;
+  top: 0.4rem;
+  right: 0.5rem;
+  font-size: 1rem;
+  font-weight: 700;
+  color: #fff;
 }
 
 .answer-icon-0 {
@@ -275,69 +309,56 @@
   line-height: 1;
 }
 
-.answer-btn:hover:not(:disabled) {
+.answer-btn-idle:hover:not(:disabled) {
   transform: translateY(-2px) scale(1.03);
 }
 
-.answer-btn:active:not(:disabled) {
-  transform: translateY(5px);
+.answer-btn-idle:active:not(:disabled) {
+  transform: translateY(3px);
 }
 
 .answer-btn:disabled {
-  opacity: 1;
-  background: var(--cream);
-  color: var(--ink-soft);
-  box-shadow: none;
   cursor: not-allowed;
 }
 
-.answer-btn:disabled .answer-icon {
-  background: var(--ink-soft);
-  opacity: 0.4;
+.answer-btn-faded {
+  opacity: 0.45;
+  box-shadow: none;
 }
 
-.answer-btn-0 {
+.answer-btn-faded .answer-icon {
+  opacity: 0.3;
+}
+
+.answer-btn-correct {
   background: var(--sheen), var(--grass);
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.7);
   box-shadow: 0 6px 0 var(--grass-shade);
 }
 
-.answer-btn-0:active:not(:disabled) {
-  box-shadow: 0 1px 0 var(--grass-shade);
+.answer-btn-correct .answer-icon {
+  background: rgba(255, 255, 255, 0.85);
+  opacity: 1;
 }
 
-.answer-btn-1 {
-  background: var(--sheen), var(--sun);
-  color: var(--sun-ink);
-  box-shadow: 0 6px 0 var(--sun-shade);
-}
-
-.answer-btn-1:active:not(:disabled) {
-  box-shadow: 0 1px 0 var(--sun-shade);
-}
-
-.answer-btn-2 {
+.answer-btn-wrong {
   background: var(--sheen), var(--coral);
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.7);
   box-shadow: 0 6px 0 var(--coral-shade);
 }
 
-.answer-btn-2:active:not(:disabled) {
-  box-shadow: 0 1px 0 var(--coral-shade);
-}
-
-.answer-btn-3 {
-  background: var(--sheen), var(--sky);
-  box-shadow: 0 6px 0 var(--sky-shade);
-}
-
-.answer-btn-3:active:not(:disabled) {
-  box-shadow: 0 1px 0 var(--sky-shade);
+.answer-btn-wrong .answer-icon {
+  background: rgba(255, 255, 255, 0.85);
+  opacity: 1;
 }
 
 .feedback {
-  min-height: 1.6rem;
+  min-height: clamp(0.9rem, 3vh, 1.6rem);
   font-family: var(--font-display);
   font-weight: 600;
-  font-size: 1.1rem;
+  font-size: clamp(0.8rem, 2.6vh, 1.1rem);
   text-align: center;
 }
 
@@ -349,6 +370,57 @@
   color: var(--coral-shade);
 }
 
-.game-screen .about-footer-link {
-  align-self: center;
+/* ---------- laptop / landscape: two columns instead of one tall stack
+   (audit P1-13) — question + answers on the left, current player on the
+   right. The HUD stays a single full-width row above both. ---------- */
+@media (min-width: 900px), (max-height: 500px) {
+  /* Specificity needs to beat ScreenShell.css's `.scene-content { display:
+     flex }` on this same element (ScreenShell renders `scene-content
+     game-screen` as one div's class list) regardless of CSS import order. */
+  .scene-content.game-screen {
+    display: grid;
+    grid-template-columns: minmax(0, 1.4fr) minmax(200px, 0.9fr);
+    grid-template-areas:
+      'hud hud'
+      'question player'
+      'answers player'
+      'feedback feedback';
+    align-items: start;
+    column-gap: var(--space-4);
+  }
+
+  .hud-bar {
+    grid-area: hud;
+  }
+
+  .question-card {
+    grid-area: question;
+    max-width: none;
+    margin-top: 0;
+  }
+
+  .answer-grid {
+    grid-area: answers;
+    max-width: none;
+  }
+
+  .current-player-banner {
+    grid-area: player;
+    align-self: center;
+    justify-self: center;
+  }
+
+  .feedback {
+    grid-area: feedback;
+  }
+}
+
+/* Narrow phone portrait: the avatar shrinks before anything else gives up
+   space (audit P1-13). */
+@media (max-width: 420px) {
+  .current-player-banner .char-avatar-xl {
+    width: clamp(2rem, 9vh, 4.5rem);
+    height: clamp(2rem, 9vh, 4.5rem);
+    font-size: clamp(1.1rem, 5vh, 2.4rem);
+  }
 }

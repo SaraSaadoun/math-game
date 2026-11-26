@@ -62,6 +62,27 @@ describe('GameScreen', () => {
     expect(screen.getByText(/Bob's turn/)).toBeInTheDocument()
   })
 
+  it('marks the correct choice green and the selected wrong choice red, fading the rest', () => {
+    render(<GameScreen players={PLAYERS} selection={SELECTION} onFinished={vi.fn()} />)
+
+    const prompt = getPrompt()
+    const [a, b] = prompt.split(' + ').map(Number)
+    const correctValue = String(a + b)
+
+    const correctBtn = correctAnswerButton()
+    const wrongBtn = wrongAnswerButton()
+    const otherBtn = screen
+      .getAllByRole('button', { name: /^\d+$/ })
+      .find((btn) => btn !== correctBtn && btn !== wrongBtn)
+
+    fireEvent.click(wrongBtn)
+
+    expect(wrongBtn.className).toContain('answer-btn-wrong')
+    expect(correctBtn.className).toContain('answer-btn-correct')
+    expect(otherBtn.className).toContain('answer-btn-faded')
+    expect(screen.getByText(new RegExp(`${correctValue} was right`))).toBeInTheDocument()
+  })
+
   it('the progress readout counts up correctly', () => {
     render(<GameScreen players={PLAYERS} selection={SELECTION} onFinished={vi.fn()} />)
 

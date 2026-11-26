@@ -75,7 +75,7 @@ describe('useGameEngine', () => {
     }
   })
 
-  it('reaches phase: "finished" after exactly players.length * 5 questions', () => {
+  it('reaches phase: "finished" after exactly players.length * 5 questions by default', () => {
     const selection = { mode: 'topic', topicId: 'addition', difficulty: 1 }
     const { result } = renderHook(() => useGameEngine(PLAYERS, selection))
     const total = PLAYERS.length * 5
@@ -87,5 +87,38 @@ describe('useGameEngine', () => {
 
     answerAndAdvance(result, null)
     expect(result.current.phase).toBe('finished')
+  })
+
+  it('honors an explicit numberOfQuestions per player instead of the default of 5', () => {
+    const selection = { mode: 'topic', topicId: 'addition', difficulty: 1, numberOfQuestions: 2 }
+    const { result } = renderHook(() => useGameEngine(PLAYERS, selection))
+    const total = PLAYERS.length * 2
+
+    for (let i = 0; i < total - 1; i++) {
+      answerAndAdvance(result, null)
+      expect(result.current.phase).not.toBe('finished')
+    }
+
+    answerAndAdvance(result, null)
+    expect(result.current.phase).toBe('finished')
+  })
+
+  it('an explicit difficulty overrides the grade-derived difficulty, even for a "mixed" grade selection', () => {
+    const selection = { mode: 'grade', gradeId: 'g1', topicId: 'addition', difficulty: 3 }
+    const { result } = renderHook(() => useGameEngine(PLAYERS, selection))
+
+    expect(result.current.currentQuestion.difficulty).toBe(3)
+  })
+
+  it('tracks which choice the current player selected, for per-choice feedback styling', () => {
+    const selection = { mode: 'topic', topicId: 'addition', difficulty: 1 }
+    const { result } = renderHook(() => useGameEngine(PLAYERS, selection))
+
+    const wrongChoice = result.current.currentQuestion.choices.find((c) => c !== result.current.currentQuestion.answer)
+    act(() => {
+      result.current.submitAnswer(wrongChoice)
+    })
+
+    expect(result.current.selectedChoice).toBe(wrongChoice)
   })
 })
