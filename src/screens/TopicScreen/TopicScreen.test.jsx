@@ -7,6 +7,16 @@ function getStartButton() {
   return screen.getByRole('button', { name: 'Start game' })
 }
 
+function getPlayButton() {
+  return screen.getByRole('button', { name: /let's play/i })
+}
+
+async function pickGradeAndTask(user, gradeName, taskName) {
+  await user.click(screen.getByRole('button', { name: gradeName }))
+  const tasks = screen.getByRole('group', { name: 'Choose a task' })
+  await user.click(within(tasks).getByRole('button', { name: taskName }))
+}
+
 describe('TopicScreen', () => {
   it('grades beyond 3 are disabled and marked "Coming soon"', () => {
     render(<TopicScreen onContinue={vi.fn()} />)
@@ -16,24 +26,38 @@ describe('TopicScreen', () => {
     expect(screen.getAllByText('Coming soon').length).toBeGreaterThan(0)
   })
 
-  it('By Grade: only shows topic chips valid for the selected grade, plus General mix', async () => {
+  it('paginates the grade grid instead of scrolling, 4 per page', async () => {
+    const user = userEvent.setup()
+    render(<TopicScreen onContinue={vi.fn()} />)
+
+    expect(screen.getByRole('button', { name: /grade 1/i })).toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: /grade 5/i })).not.toBeInTheDocument()
+
+    await user.click(screen.getByRole('button', { name: 'Next page' }))
+
+    expect(screen.getByRole('button', { name: /grade 5/i })).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: /grade 6/i })).toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: /grade 1/i })).not.toBeInTheDocument()
+  })
+
+  it('grade detail: only shows task tiles valid for the selected grade, plus Mix', async () => {
     const user = userEvent.setup()
     render(<TopicScreen onContinue={vi.fn()} />)
 
     await user.click(screen.getByRole('button', { name: /grade 1/i }))
     expect(getStartButton()).toBeDisabled()
 
-    const chips = screen.getByRole('group', { name: 'Choose a task' })
-    const chipNames = within(chips)
+    const tasks = screen.getByRole('group', { name: 'Choose a task' })
+    const taskNames = within(tasks)
       .getAllByRole('button')
       .map((b) => b.textContent)
 
-    expect(chipNames[0]).toMatch(/general mix/i)
-    expect(chipNames.some((t) => /addition/i.test(t))).toBe(true)
-    expect(chipNames.some((t) => /subtraction/i.test(t))).toBe(true)
-    expect(chipNames.some((t) => /times tables/i.test(t))).toBe(false)
-    expect(chipNames.some((t) => /division/i.test(t))).toBe(false)
-    expect(chipNames.some((t) => /fractions/i.test(t))).toBe(false)
+    expect(taskNames[0]).toMatch(/mix/i)
+    expect(taskNames.some((t) => /addition/i.test(t))).toBe(true)
+    expect(taskNames.some((t) => /subtraction/i.test(t))).toBe(true)
+    expect(taskNames.some((t) => /times tables/i.test(t))).toBe(false)
+    expect(taskNames.some((t) => /division/i.test(t))).toBe(false)
+    expect(taskNames.some((t) => /fractions/i.test(t))).toBe(false)
   })
 
   it('Grade 2 includes Multiplication 1-5 on top of Addition/Subtraction', async () => {
@@ -42,41 +66,83 @@ describe('TopicScreen', () => {
 
     await user.click(screen.getByRole('button', { name: /grade 2/i }))
 
-    const chips = screen.getByRole('group', { name: 'Choose a task' })
-    const chipNames = within(chips)
+    const tasks = screen.getByRole('group', { name: 'Choose a task' })
+    const taskNames = within(tasks)
       .getAllByRole('button')
       .map((b) => b.textContent)
 
-    expect(chipNames.some((t) => /times tables 1-5/i.test(t))).toBe(true)
-    expect(chipNames.some((t) => /times tables 6-10/i.test(t))).toBe(false)
+    expect(taskNames.some((t) => /times tables 1-5/i.test(t))).toBe(true)
+    expect(taskNames.some((t) => /times tables 6-10/i.test(t))).toBe(false)
   })
 
-  it('By Grade: Start enables once a grade and a task chip are both picked, carrying the default timer', async () => {
-    const onContinue = vi.fn()
+  it('Start enables once a grade and a task are both picked, and opens the settings modal', async () => {
     const user = userEvent.setup()
-    render(<TopicScreen onContinue={onContinue} />)
+    render(<TopicScreen onContinue={vi.fn()} />)
 
     await user.click(screen.getByRole('button', { name: /grade 1/i }))
     expect(getStartButton()).toBeDisabled()
 
-    await user.click(screen.getByRole('button', { name: /general mix/i }))
+    const tasks = screen.getByRole('group', { name: 'Choose a task' })
+    await user.click(within(tasks).getByRole('button', { name: /mix/i }))
     expect(getStartButton()).toBeEnabled()
 
     await user.click(getStartButton())
-    expect(onContinue).toHaveBeenCalledWith({ mode: 'grade', gradeId: 'g1', topicId: 'mixed', timePerQuestion: 30 })
+    expect(screen.getByRole('heading', { name: 'Set up your game' })).toBeInTheDocument()
   })
 
-  it('the timer stepper adjusts the time passed to onContinue', async () => {
+  it('"Let\'s play!" calls onContinue with the default time, question count and difficulty', async () => {
     const onContinue = vi.fn()
     const user = userEvent.setup()
     render(<TopicScreen onContinue={onContinue} />)
 
-    await user.click(screen.getByRole('button', { name: /grade 1/i }))
-    await user.click(screen.getByRole('button', { name: /general mix/i }))
-    await user.click(screen.getByRole('button', { name: 'Increase time' }))
+    await pickGradeAndTask(user, /grade 1/i, /mix/i)
+    await user.click(getStartButton())
+    await user.click(getPlayButton())
+
+    expect(onContinue).toHaveBeenCalledWith({
+      mode: 'grade',
+      gradeId: 'g1',
+      topicId: 'mixed',
+      timePerQuestion: 30,
+      numberOfQuestions: 5,
+      difficulty: 2,
+    })
+  })
+
+  it('the time, question-count steppers and difficulty pills all carry through to onContinue', async () => {
+    const onContinue = vi.fn()
+    const user = userEvent.setup()
+    render(<TopicScreen onContinue={onContinue} />)
+
+    await pickGradeAndTask(user, /grade 1/i, /mix/i)
     await user.click(getStartButton())
 
-    expect(onContinue).toHaveBeenCalledWith({ mode: 'grade', gradeId: 'g1', topicId: 'mixed', timePerQuestion: 35 })
+    await user.click(screen.getByRole('button', { name: 'Increase time' }))
+    await user.click(screen.getByRole('button', { name: 'Increase number of questions' }))
+    await user.click(screen.getByRole('button', { name: 'Hard' }))
+    await user.click(getPlayButton())
+
+    expect(onContinue).toHaveBeenCalledWith({
+      mode: 'grade',
+      gradeId: 'g1',
+      topicId: 'mixed',
+      timePerQuestion: 35,
+      numberOfQuestions: 6,
+      difficulty: 3,
+    })
+  })
+
+  it('"Change task" closes the settings modal without continuing', async () => {
+    const onContinue = vi.fn()
+    const user = userEvent.setup()
+    render(<TopicScreen onContinue={onContinue} />)
+
+    await pickGradeAndTask(user, /grade 1/i, /mix/i)
+    await user.click(getStartButton())
+    await user.click(screen.getByRole('button', { name: /change task/i }))
+
+    expect(screen.queryByRole('heading', { name: 'Set up your game' })).not.toBeInTheDocument()
+    expect(onContinue).not.toHaveBeenCalled()
   })
 
   it('Back returns from the grade detail view to the grade grid', async () => {
