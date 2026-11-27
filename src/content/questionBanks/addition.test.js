@@ -22,3 +22,11 @@ describe('ADDITION_BANK tier 2 — grade 2 chapter 2 coverage', () => {
     expect(ADDITION_BANK['2'].some((q) => /^\d{3} \+ \d{3}$/.test(q.prompt))).toBe(true)
   })
 })
+
+// Grade 3 chapter 4 ("Addition and Subtraction") adds 4-digit numbers on
+// top of tier 3's existing 3-digit sums.
+describe('ADDITION_BANK tier 3 — grade 3 chapter 4 coverage', () => {
+  it('includes a 4-digit sum', () => {
+    expect(ADDITION_BANK['3'].some((q) => /\d{4} \+ \d{4}/.test(q.prompt))).toBe(true)
+  })
+})

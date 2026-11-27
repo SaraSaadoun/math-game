@@ -573,6 +573,36 @@ export const ADDITION_BANK = {
         361
       ],
       "answer": 361
+    },
+    {
+      "prompt": "1234 + 2567",
+      "choices": [3691, 3801, 3701, 3791],
+      "answer": 3801
+    },
+    {
+      "prompt": "3456 + 1278",
+      "choices": [4734, 4634, 4824, 4644],
+      "answer": 4734
+    },
+    {
+      "prompt": "A school has 2345 boys and 1876 girls. How many students in total?",
+      "choices": [4111, 4221, 4021, 4131],
+      "answer": 4221
+    },
+    {
+      "prompt": "5280 + 1490",
+      "choices": [6770, 6670, 6870, 6760],
+      "answer": 6770
+    },
+    {
+      "prompt": "4102 + 3899",
+      "choices": [7901, 8001, 8011, 7991],
+      "answer": 8001
+    },
+    {
+      "prompt": "6734 + 2158",
+      "choices": [8892, 8782, 8982, 8802],
+      "answer": 8892
     }
   ]
 }

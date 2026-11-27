@@ -578,6 +578,36 @@ export const SUBTRACTION_BANK = {
         75
       ],
       "answer": 75
+    },
+    {
+      "prompt": "4875 - 1942",
+      "choices": [2933, 2843, 2923, 3033],
+      "answer": 2933
+    },
+    {
+      "prompt": "6023 - 2456",
+      "choices": [3567, 3657, 3467, 3577],
+      "answer": 3567
+    },
+    {
+      "prompt": "A shop had 5000 EGP and spent 1875 EGP. How much is left?",
+      "choices": [3125, 3225, 3025, 3175],
+      "answer": 3125
+    },
+    {
+      "prompt": "7340 - 2865",
+      "choices": [4475, 4575, 4485, 4365],
+      "answer": 4475
+    },
+    {
+      "prompt": "8102 - 3999",
+      "choices": [4103, 4203, 4113, 4093],
+      "answer": 4103
+    },
+    {
+      "prompt": "9456 - 5178",
+      "choices": [4278, 4378, 4288, 4168],
+      "answer": 4278
     }
   ]
 }

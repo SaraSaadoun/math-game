@@ -29,3 +29,11 @@ describe('SUBTRACTION_BANK tier 2 — grade 2 chapter 3 coverage', () => {
     expect(SUBTRACTION_BANK['2'].some((q) => /addition|checks this|\+/.test(q.prompt))).toBe(true)
   })
 })
+
+// Grade 3 chapter 4 ("Addition and Subtraction") adds 4-digit numbers on
+// top of tier 3's existing 3-digit differences.
+describe('SUBTRACTION_BANK tier 3 — grade 3 chapter 4 coverage', () => {
+  it('includes a 4-digit subtraction', () => {
+    expect(SUBTRACTION_BANK['3'].some((q) => /\d{4} - \d{4}/.test(q.prompt))).toBe(true)
+  })
+})
