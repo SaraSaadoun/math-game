@@ -26,12 +26,38 @@ describe('difficultyForGrade', () => {
   })
 })
 
-describe('topicsForGrade', () => {
-  it('returns exactly the expected subset per grade', () => {
-    const g1Ids = topicsForGrade('g1').map((t) => t.id)
-    expect(g1Ids.sort()).toEqual(['addition', 'subtraction'])
+// New curriculum-aligned topics from plans/questions_bank/ — each pins down
+// the topic's id/grades/difficulty before its bank is written.
+describe('new topics', () => {
+  it.each([
+    ['numbers-to-10', ['g1']],
+    ['numbers-to-20', ['g1']],
+    ['numbers-to-1000', ['g2']],
+    ['three-number-ops', ['g1']],
+    ['mental-math', ['g2']],
+    ['lengths', ['g1', 'g2']],
+    ['capacity', ['g2']],
+    ['position', ['g1']],
+    ['data-representation', ['g1', 'g2']],
+    ['clock', ['g1', 'g2']],
+  ])('%s is registered for grades %j', (id, grades) => {
+    const topic = TOPICS.find((t) => t.id === id)
+    expect(topic).toBeDefined()
+    expect(topic.grades).toEqual(grades)
+    grades.forEach((g, i) => expect(difficultyForGrade(topic, g)).toBe(i + 1))
+  })
+})
 
-    const g6Ids = topicsForGrade('g6').map((t) => t.id).sort()
-    expect(g6Ids).toEqual(['division', 'fractions'])
+describe('topicsForGrade', () => {
+  // These are superset checks, not exact lists: as the curriculum-aligned
+  // question banks are added (see plans/questions_bank/), more topics will
+  // register themselves for g1/g6, and this test shouldn't need editing
+  // every time one does.
+  it('includes at least the core arithmetic topics per grade', () => {
+    const g1Ids = topicsForGrade('g1').map((t) => t.id)
+    expect(g1Ids).toEqual(expect.arrayContaining(['addition', 'subtraction']))
+
+    const g6Ids = topicsForGrade('g6').map((t) => t.id)
+    expect(g6Ids).toEqual(expect.arrayContaining(['division', 'fractions']))
   })
 })

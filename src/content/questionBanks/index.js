@@ -2,13 +2,33 @@ import { ADDITION_BANK } from './addition'
 import { SUBTRACTION_BANK } from './subtraction'
 import { MULTIPLICATION_1_5_BANK } from './multiplication-1-5'
 import { MULTIPLICATION_6_10_BANK } from './multiplication-6-10'
+import { NUMBERS_TO_10_BANK } from './numbers-to-10'
+import { NUMBERS_TO_20_BANK } from './numbers-to-20'
+import { NUMBERS_TO_1000_BANK } from './numbers-to-1000'
+import { THREE_NUMBER_OPS_BANK } from './three-number-ops'
+import { MENTAL_MATH_BANK } from './mental-math'
+import { LENGTHS_BANK } from './lengths'
+import { CAPACITY_BANK } from './capacity'
+import { POSITION_BANK } from './position'
+import { DATA_REPRESENTATION_BANK } from './data-representation'
+import { CLOCK_BANK } from './clock'
 import { randInt } from '../generators/utils'
 
-const BANKS = {
+export const BANKS = {
   addition: ADDITION_BANK,
   subtraction: SUBTRACTION_BANK,
   'multiplication-1-5': MULTIPLICATION_1_5_BANK,
   'multiplication-6-10': MULTIPLICATION_6_10_BANK,
+  'numbers-to-10': NUMBERS_TO_10_BANK,
+  'numbers-to-20': NUMBERS_TO_20_BANK,
+  'numbers-to-1000': NUMBERS_TO_1000_BANK,
+  'three-number-ops': THREE_NUMBER_OPS_BANK,
+  'mental-math': MENTAL_MATH_BANK,
+  lengths: LENGTHS_BANK,
+  capacity: CAPACITY_BANK,
+  position: POSITION_BANK,
+  'data-representation': DATA_REPRESENTATION_BANK,
+  clock: CLOCK_BANK,
 }
 
 /**

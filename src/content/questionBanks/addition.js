@@ -1,6 +1,26 @@
 export const ADDITION_BANK = {
   "1": [
     {
+      "prompt": "5 + 0",
+      "choices": [4, 5, 6, 0],
+      "answer": 5
+    },
+    {
+      "prompt": "0 + 8",
+      "choices": [7, 8, 9, 0],
+      "answer": 8
+    },
+    {
+      "prompt": "Mona has 4 balloons. Dad gives her 3 more. How many balloons does she have now?",
+      "choices": [6, 7, 8, 5],
+      "answer": 7
+    },
+    {
+      "prompt": "There are 5 ducks in the pond. 2 more join them. How many ducks are there now?",
+      "choices": [6, 7, 8, 9],
+      "answer": 7
+    },
+    {
       "prompt": "4 + 2",
       "choices": [
         1,
@@ -182,6 +202,16 @@ export const ADDITION_BANK = {
     }
   ],
   "2": [
+    {
+      "prompt": "138 + 256",
+      "choices": [384, 394, 404, 374],
+      "answer": 394
+    },
+    {
+      "prompt": "275 + 148",
+      "choices": [413, 423, 433, 403],
+      "answer": 423
+    },
     {
       "prompt": "23 + 37",
       "choices": [

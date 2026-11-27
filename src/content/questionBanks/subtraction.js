@@ -1,6 +1,31 @@
 export const SUBTRACTION_BANK = {
   "1": [
     {
+      "prompt": "6 - 0",
+      "choices": [5, 6, 7, 0],
+      "answer": 6
+    },
+    {
+      "prompt": "What is the difference between 8 and 3?",
+      "choices": [4, 5, 6, 11],
+      "answer": 5
+    },
+    {
+      "prompt": "What is the difference between 9 and 6?",
+      "choices": [2, 3, 4, 15],
+      "answer": 3
+    },
+    {
+      "prompt": "There are 9 birds on a branch. 4 fly away. How many birds are left?",
+      "choices": [4, 5, 6, 13],
+      "answer": 5
+    },
+    {
+      "prompt": "Sara had 7 candies and ate 2 of them. How many candies are left?",
+      "choices": [4, 5, 6, 9],
+      "answer": 5
+    },
+    {
       "prompt": "2 - 2",
       "choices": [
         0,
@@ -182,6 +207,16 @@ export const SUBTRACTION_BANK = {
     }
   ],
   "2": [
+    {
+      "prompt": "352 - 187",
+      "choices": [155, 165, 175, 185],
+      "answer": 165
+    },
+    {
+      "prompt": "45 - 18 = 27. Which addition checks this?",
+      "choices": ["27 + 18 = 45", "27 + 45 = 18", "18 + 45 = 53", "27 + 27 = 45"],
+      "answer": "27 + 18 = 45"
+    },
     {
       "prompt": "34 - 34",
       "choices": [

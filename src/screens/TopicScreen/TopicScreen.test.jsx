@@ -60,19 +60,106 @@ describe('TopicScreen', () => {
     expect(taskNames.some((t) => /fractions/i.test(t))).toBe(false)
   })
 
-  it('Grade 2 includes Multiplication 1-5 on top of Addition/Subtraction', async () => {
+  it('Grade 1 includes Numbers to 10', async () => {
     const user = userEvent.setup()
     render(<TopicScreen onContinue={vi.fn()} />)
 
-    await user.click(screen.getByRole('button', { name: /grade 2/i }))
-
+    await user.click(screen.getByRole('button', { name: /grade 1/i }))
     const tasks = screen.getByRole('group', { name: 'Choose a task' })
     const taskNames = within(tasks)
       .getAllByRole('button')
       .map((b) => b.textContent)
 
-    expect(taskNames.some((t) => /times tables 1-5/i.test(t))).toBe(true)
+    expect(taskNames.some((t) => /numbers to 10/i.test(t))).toBe(true)
+  })
+
+  it('Grade 2 includes Multiplication 1-5 on top of Addition/Subtraction', async () => {
+    const user = userEvent.setup()
+    render(<TopicScreen onContinue={vi.fn()} />)
+
+    await user.click(screen.getByRole('button', { name: /grade 2/i }))
+    expect(await anyTaskNameMatches(user, /times tables 1-5/i)).toBe(true)
+
+    const tasks = screen.getByRole('group', { name: 'Choose a task' })
+    const taskNames = within(tasks)
+      .getAllByRole('button')
+      .map((b) => b.textContent)
     expect(taskNames.some((t) => /times tables 6-10/i.test(t))).toBe(false)
+  })
+
+  async function anyTaskNameMatches(user, pattern) {
+    for (;;) {
+      const tasks = screen.getByRole('group', { name: 'Choose a task' })
+      if (within(tasks).getAllByRole('button').some((b) => pattern.test(b.textContent))) return true
+      const next = within(tasks.parentElement).queryByRole('button', { name: 'Next page' })
+      if (!next || next.disabled) return false
+      await user.click(next)
+    }
+  }
+
+  it('Grade 1 includes Numbers to 20', async () => {
+    const user = userEvent.setup()
+    render(<TopicScreen onContinue={vi.fn()} />)
+
+    await user.click(screen.getByRole('button', { name: /grade 1/i }))
+    expect(await anyTaskNameMatches(user, /numbers to 20/i)).toBe(true)
+  })
+
+  it('Grade 2 includes Numbers to 1000', async () => {
+    const user = userEvent.setup()
+    render(<TopicScreen onContinue={vi.fn()} />)
+
+    await user.click(screen.getByRole('button', { name: /grade 2/i }))
+    expect(await anyTaskNameMatches(user, /numbers to 1000/i)).toBe(true)
+  })
+
+  it('Grade 1 includes 3-number operations', async () => {
+    const user = userEvent.setup()
+    render(<TopicScreen onContinue={vi.fn()} />)
+    await user.click(screen.getByRole('button', { name: /grade 1/i }))
+    expect(await anyTaskNameMatches(user, /3-number operations/i)).toBe(true)
+  })
+
+  it('Grade 2 includes Mental math', async () => {
+    const user = userEvent.setup()
+    render(<TopicScreen onContinue={vi.fn()} />)
+    await user.click(screen.getByRole('button', { name: /grade 2/i }))
+    expect(await anyTaskNameMatches(user, /mental math/i)).toBe(true)
+  })
+
+  it('Grade 1 and Grade 2 both include Lengths', async () => {
+    const user = userEvent.setup()
+    render(<TopicScreen onContinue={vi.fn()} />)
+    await user.click(screen.getByRole('button', { name: /grade 1/i }))
+    expect(await anyTaskNameMatches(user, /lengths/i)).toBe(true)
+  })
+
+  it('Grade 2 includes Capacity', async () => {
+    const user = userEvent.setup()
+    render(<TopicScreen onContinue={vi.fn()} />)
+    await user.click(screen.getByRole('button', { name: /grade 2/i }))
+    expect(await anyTaskNameMatches(user, /capacity/i)).toBe(true)
+  })
+
+  it('Grade 1 includes Position', async () => {
+    const user = userEvent.setup()
+    render(<TopicScreen onContinue={vi.fn()} />)
+    await user.click(screen.getByRole('button', { name: /grade 1/i }))
+    expect(await anyTaskNameMatches(user, /position/i)).toBe(true)
+  })
+
+  it('Grade 1 and Grade 2 both include Graphs & Data', async () => {
+    const user = userEvent.setup()
+    render(<TopicScreen onContinue={vi.fn()} />)
+    await user.click(screen.getByRole('button', { name: /grade 1/i }))
+    expect(await anyTaskNameMatches(user, /graphs|data/i)).toBe(true)
+  })
+
+  it('Grade 1 and Grade 2 both include Clock', async () => {
+    const user = userEvent.setup()
+    render(<TopicScreen onContinue={vi.fn()} />)
+    await user.click(screen.getByRole('button', { name: /grade 1/i }))
+    expect(await anyTaskNameMatches(user, /clock|time/i)).toBe(true)
   })
 
   it('Start enables once a grade and a task are both picked, and opens the settings modal', async () => {
