@@ -20,16 +20,20 @@ function getPrompt() {
   return screen.getByTestId('question-prompt').textContent
 }
 
+function promptSum() {
+  // Addition tier 1 mixes plain facts ("4 + 2") with word problems ("Mona
+  // has 4 balloons. Dad gives her 3 more. ...") — both phrase the addends
+  // as the first two numbers in the prompt, in order.
+  const [a, b] = getPrompt().match(/\d+/g).map(Number)
+  return a + b
+}
+
 function correctAnswerButton() {
-  const prompt = getPrompt()
-  const [a, b] = prompt.split(' + ').map(Number)
-  return screen.getByRole('button', { name: String(a + b) })
+  return screen.getByRole('button', { name: String(promptSum()) })
 }
 
 function wrongAnswerButton() {
-  const prompt = getPrompt()
-  const [a, b] = prompt.split(' + ').map(Number)
-  const correct = a + b
+  const correct = promptSum()
   return screen.getAllByRole('button', { name: /^\d+$/ }).find((btn) => btn.textContent !== String(correct))
 }
 
@@ -65,9 +69,7 @@ describe('GameScreen', () => {
   it('marks the correct choice green and the selected wrong choice red, fading the rest', () => {
     render(<GameScreen players={PLAYERS} selection={SELECTION} onFinished={vi.fn()} />)
 
-    const prompt = getPrompt()
-    const [a, b] = prompt.split(' + ').map(Number)
-    const correctValue = String(a + b)
+    const correctValue = String(promptSum())
 
     const correctBtn = correctAnswerButton()
     const wrongBtn = wrongAnswerButton()
