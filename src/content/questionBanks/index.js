@@ -12,6 +12,9 @@ import { CAPACITY_BANK } from './capacity'
 import { POSITION_BANK } from './position'
 import { DATA_REPRESENTATION_BANK } from './data-representation'
 import { CLOCK_BANK } from './clock'
+import { MULTIPLICATION_BANK } from './multiplication'
+import { NUMBERS_TO_10000_BANK } from './numbers-to-10000'
+import { DIVISION_BANK } from './division'
 import { randInt } from '../generators/utils'
 
 export const BANKS = {
@@ -19,9 +22,12 @@ export const BANKS = {
   subtraction: SUBTRACTION_BANK,
   'multiplication-1-5': MULTIPLICATION_1_5_BANK,
   'multiplication-6-10': MULTIPLICATION_6_10_BANK,
+  multiplication: MULTIPLICATION_BANK,
+  division: DIVISION_BANK,
   'numbers-to-10': NUMBERS_TO_10_BANK,
   'numbers-to-20': NUMBERS_TO_20_BANK,
   'numbers-to-1000': NUMBERS_TO_1000_BANK,
+  'numbers-to-10000': NUMBERS_TO_10000_BANK,
   'three-number-ops': THREE_NUMBER_OPS_BANK,
   'mental-math': MENTAL_MATH_BANK,
   lengths: LENGTHS_BANK,

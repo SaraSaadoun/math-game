@@ -162,6 +162,25 @@ describe('TopicScreen', () => {
     expect(await anyTaskNameMatches(user, /clock|time/i)).toBe(true)
   })
 
+  it('Grade 3 includes Multiplication, Division and Numbers to 10,000', async () => {
+    const user = userEvent.setup()
+    render(<TopicScreen onContinue={vi.fn()} />)
+    await user.click(screen.getByRole('button', { name: /grade 3/i }))
+    expect(await anyTaskNameMatches(user, /multiplication/i)).toBe(true)
+    expect(await anyTaskNameMatches(user, /division/i)).toBe(true)
+    expect(await anyTaskNameMatches(user, /10,000/i)).toBe(true)
+  })
+
+  it('Grade 3 also carries forward Mental math, Lengths, Graphs & Data and Clock', async () => {
+    const user = userEvent.setup()
+    render(<TopicScreen onContinue={vi.fn()} />)
+    await user.click(screen.getByRole('button', { name: /grade 3/i }))
+    expect(await anyTaskNameMatches(user, /mental math/i)).toBe(true)
+    expect(await anyTaskNameMatches(user, /lengths/i)).toBe(true)
+    expect(await anyTaskNameMatches(user, /graphs|data/i)).toBe(true)
+    expect(await anyTaskNameMatches(user, /clock|time/i)).toBe(true)
+  })
+
   it('Start enables once a grade and a task are both picked, and opens the settings modal', async () => {
     const user = userEvent.setup()
     render(<TopicScreen onContinue={vi.fn()} />)

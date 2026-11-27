@@ -34,12 +34,14 @@ describe('new topics', () => {
     ['numbers-to-20', ['g1']],
     ['numbers-to-1000', ['g2']],
     ['three-number-ops', ['g1']],
-    ['mental-math', ['g2']],
-    ['lengths', ['g1', 'g2']],
+    ['mental-math', ['g2', 'g3']],
+    ['lengths', ['g1', 'g2', 'g3']],
     ['capacity', ['g2']],
     ['position', ['g1']],
-    ['data-representation', ['g1', 'g2']],
-    ['clock', ['g1', 'g2']],
+    ['data-representation', ['g1', 'g2', 'g3']],
+    ['clock', ['g1', 'g2', 'g3']],
+    ['multiplication', ['g3']],
+    ['numbers-to-10000', ['g3']],
   ])('%s is registered for grades %j', (id, grades) => {
     const topic = TOPICS.find((t) => t.id === id)
     expect(topic).toBeDefined()
