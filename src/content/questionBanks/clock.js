@@ -92,5 +92,52 @@ export const CLOCK_BANK = {
       "choices": ["1 hour 30 min", "1 hour", "2 hours", "30 min"],
       "answer": "1 hour 30 min"
     }
+  ],
+  "3": [
+    {
+      "prompt": "A class ends at 10:00 and lasts 1 hour. What time did it start?",
+      "choices": ["8:00", "9:00", "11:00", "9:30"],
+      "answer": "9:00"
+    },
+    {
+      "prompt": "A movie ends at 6:00 and lasts 2 hours. What time did it start?",
+      "choices": ["3:00", "4:00", "5:00", "8:00"],
+      "answer": "4:00"
+    },
+    {
+      "prompt": "A trip ends at 3:00 and takes 3 hours. What time did it start?",
+      "choices": ["12:00", "1:00", "2:00", "6:00"],
+      "answer": "12:00"
+    },
+    {
+      "prompt": "It is 9:45. What time will it be in 30 minutes?",
+      "choices": ["10:00", "10:15", "10:30", "9:15"],
+      "answer": "10:15"
+    },
+    {
+      "prompt": "It is 11:50. What time will it be in 20 minutes?",
+      "choices": ["12:00", "12:10", "12:20", "11:30"],
+      "answer": "12:10"
+    },
+    {
+      "prompt": "How many seconds are in 1 minute?",
+      "choices": [10, 60, 100, 30],
+      "answer": 60
+    },
+    {
+      "prompt": "3 minutes = how many seconds?",
+      "choices": [60, 120, 180, 300],
+      "answer": 180
+    },
+    {
+      "prompt": "120 seconds = how many minutes?",
+      "choices": [1, 2, 3, 12],
+      "answer": 2
+    },
+    {
+      "prompt": "A bus leaves at 7:20 and the trip takes 40 minutes. What time does it arrive?",
+      "choices": ["7:40", "8:00", "8:20", "7:50"],
+      "answer": "8:00"
+    }
   ]
 }
