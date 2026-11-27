@@ -102,5 +102,47 @@ export const DATA_REPRESENTATION_BANK = {
       "choices": [9, 10, 11, 12],
       "answer": 11
     }
+  ],
+  "3": [
+    {
+      "prompt": "Tally marks for pets owned: Dogs |||| , Cats ||||| , Fish || . How many children own a dog?",
+      "choices": [2, 4, 5, 11],
+      "answer": 4
+    },
+    {
+      "prompt": "Tally marks for pets owned: Dogs |||| , Cats ||||| , Fish || . Which pet is the least owned?",
+      "choices": ["dogs", "cats", "fish", "all equal"],
+      "answer": "fish"
+    },
+    {
+      "prompt": "Tally marks for fruit sold: Apples ||||| | , Bananas |||| , Grapes ||| . How many apples were sold?",
+      "choices": [4, 5, 6, 7],
+      "answer": 6
+    },
+    {
+      "prompt": "Bar graph of fruit sold: Apples 30, Bananas 45, Grapes 20. Which fruit sold the most?",
+      "choices": ["apples", "bananas", "grapes", "all equal"],
+      "answer": "bananas"
+    },
+    {
+      "prompt": "Bar graph of fruit sold: Apples 30, Bananas 45, Grapes 20. How many more bananas than grapes were sold?",
+      "choices": [15, 20, 25, 10],
+      "answer": 25
+    },
+    {
+      "prompt": "Table of books read — Week 1: 12, Week 2: 18, Week 3: 15. How many books in total?",
+      "choices": [35, 40, 45, 50],
+      "answer": 45
+    },
+    {
+      "prompt": "Table of books read — Week 1: 12, Week 2: 18, Week 3: 15. Which week had the most?",
+      "choices": ["Week 1", "Week 2", "Week 3", "all equal"],
+      "answer": "Week 2"
+    },
+    {
+      "prompt": "Bar graph of favorite sports: Football 22, Basketball 14, Swimming 9. How many students in total?",
+      "choices": [40, 42, 45, 47],
+      "answer": 45
+    }
   ]
 }
