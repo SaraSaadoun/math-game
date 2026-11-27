@@ -97,4 +97,14 @@ describe('GameScreen', () => {
 
     expect(screen.getByTestId('progress-count')).toHaveTextContent(`2 / ${PLAYERS.length * 5}`)
   })
+
+  it('shows the question picture above the prompt, described for screen readers', () => {
+    // Every position question carries a picture row.
+    render(<GameScreen players={PLAYERS} selection={{ mode: 'topic', topicId: 'position', difficulty: 1 }} onFinished={vi.fn()} />)
+    const visual = screen.getByTestId('question-visual')
+    expect(visual).toHaveAttribute('role', 'img')
+    expect(visual.getAttribute('aria-label')).toMatch(/^from left to right:/)
+  })
+
 })
+

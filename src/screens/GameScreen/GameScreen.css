@@ -116,11 +116,13 @@
   position: relative;
   background: var(--surface);
   box-shadow: var(--shadow-soft), 0 8px 0 rgba(51, 43, 82, 0.1);
-  border: 4px solid #ffffff;
+  /* Same colour as the card so the frame reads as one piece in dark mode
+     too (a hard-coded white ring glared against the dark card). */
+  border: 4px solid var(--surface);
   outline: 4px solid rgba(255, 200, 61, 0.5);
   outline-offset: -2px;
   border-radius: var(--radius-lg);
-  padding: clamp(0.8rem, 3vh, var(--space-5)) var(--space-5) clamp(0.6rem, 2vh, var(--space-4));
+  padding: clamp(0.8rem, 3vh, var(--space-5)) clamp(0.8rem, 4vw, var(--space-5)) clamp(0.6rem, 2vh, var(--space-4));
   width: 100%;
   /* Grows with the screen instead of capping at 420px, so the question —
      the most important thing on screen — can be the hero on wide
@@ -147,12 +149,88 @@
 }
 
 .question-prompt {
+  /* Even line lengths, so a long equation wraps as two halves instead of
+     stranding a trailing "-" or "= ?" on its own line. */
+  text-wrap: balance;
   font-family: var(--font-display);
   /* Scales with width as well as height, so a wide laptop screen (where
      height is the limiting dimension) still grows the hero text instead of
      stalling at a small max (audit P1-11). */
   font-size: clamp(1.6rem, min(9vw, 6vh), 4rem);
   color: var(--ink);
+  /* Chart prompts put each row on its own line (Apple, Banana, ... rows). */
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* Confetti flies out from the middle of the card on a right answer; it's
+   gone before the next question appears (FEEDBACK_DELAY_MS = 900). */
+.cheer-burst {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: visible;
+}
+
+.cheer-piece {
+  position: absolute;
+  top: 45%;
+  left: 50%;
+  font-size: 1.6rem;
+  animation: cheer-fly 0.85s cubic-bezier(0.2, 0.7, 0.3, 1) both;
+  animation-delay: calc(var(--i) * 15ms);
+}
+
+@keyframes cheer-fly {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) rotate(var(--a)) translateY(0) scale(0.4);
+  }
+  20% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) rotate(var(--a)) translateY(-9rem) scale(1.2) rotate(180deg);
+  }
+}
+
+.answer-btn-correct {
+  animation: answer-bounce 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes answer-bounce {
+  40% {
+    transform: scale(1.08);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cheer-piece {
+    display: none;
+  }
+
+  .answer-btn-correct {
+    animation: none;
+  }
+}
+
+.question-prompt.is-medium {
+  font-size: clamp(1.3rem, min(6vw, 4.5vh), 2.6rem);
+}
+
+.question-prompt.is-long {
+  font-size: clamp(1.1rem, min(4.6vw, 3.6vh), 1.9rem);
+  line-height: 1.35;
 }
 
 .timer-track {
@@ -418,9 +496,64 @@
 /* Narrow phone portrait: the avatar shrinks before anything else gives up
    space (audit P1-13). */
 @media (max-width: 420px) {
+  /* Give the turn rail the room: beside the full progress pill it only had
+     space for one avatar, hiding everyone else's score off to the side.
+     "3 / 20" already says the progress, so the bar goes first. */
+  .progress-track {
+    display: none;
+  }
+
+  .progress-pill {
+    padding: 0 0.6rem;
+    gap: 0.25rem;
+  }
+
+  .turn-rail {
+    gap: 0.3rem;
+    padding-inline: 0.45rem;
+  }
+
+  .turn-rail-item {
+    gap: 0.2rem;
+  }
+
+  /* 3+ players can't share one row with the exit button and progress pill
+     at phone width, so the rail takes its own full-width row (every score
+     visible, no hidden horizontal scroll) and the progress bar comes back. */
+  .hud-bar:has(.turn-rail-item:nth-child(3)) {
+    flex-wrap: wrap;
+  }
+
+  .hud-bar:has(.turn-rail-item:nth-child(3)) .progress-pill {
+    flex: 1 1 auto;
+  }
+
+  .hud-bar:has(.turn-rail-item:nth-child(3)) .progress-track {
+    display: block;
+    flex: 1 1 auto;
+    width: auto;
+    min-width: 2rem;
+  }
+
+  .hud-bar:has(.turn-rail-item:nth-child(3)) .turn-rail {
+    flex-basis: 100%;
+    justify-content: space-evenly;
+  }
+
   .current-player-banner .char-avatar-xl {
     width: clamp(2rem, 9vh, 4.5rem);
     height: clamp(2rem, 9vh, 4.5rem);
     font-size: clamp(1.1rem, 5vh, 2.4rem);
+  }
+}
+
+/* Very short portrait phones (e.g. 320x568): question + four answers + the
+   HUD didn't all fit, pushing the bottom answer row off screen. The big
+   bobbing avatar is the first thing to go — the "<name>'s turn!" pill and
+   the highlighted avatar in the turn rail still say whose turn it is. */
+@media (max-height: 620px) and (orientation: portrait) {
+  .current-player-banner .char-avatar-xl,
+  .current-player-banner .player-ground-shadow {
+    display: none;
   }
 }

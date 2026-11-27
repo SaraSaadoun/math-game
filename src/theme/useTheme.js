@@ -29,6 +29,13 @@ export function useTheme() {
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme
+    // Keep the browser-level hints in step with the app theme: the
+    // color-scheme meta stops mobile "auto dark" from re-colouring the page,
+    // and theme-color tints the phone's status/address bar to match.
+    document.querySelector('meta[name="color-scheme"]')?.setAttribute('content', `only ${theme}`)
+    document
+      .querySelector('meta[name="theme-color"]')
+      ?.setAttribute('content', theme === 'dark' ? '#0b0e2f' : '#fdfbff')
     try {
       window.localStorage.setItem(STORAGE_KEY, theme)
     } catch {

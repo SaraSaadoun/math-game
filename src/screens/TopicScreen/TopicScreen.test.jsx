@@ -162,13 +162,13 @@ describe('TopicScreen', () => {
     expect(await anyTaskNameMatches(user, /clock|time/i)).toBe(true)
   })
 
-  it('Grade 3 includes Multiplication, Division and Numbers to 10,000', async () => {
+  it('Grade 3 includes Multiplication, Division and Numbers to 100,000', async () => {
     const user = userEvent.setup()
     render(<TopicScreen onContinue={vi.fn()} />)
     await user.click(screen.getByRole('button', { name: /grade 3/i }))
     expect(await anyTaskNameMatches(user, /multiplication/i)).toBe(true)
     expect(await anyTaskNameMatches(user, /division/i)).toBe(true)
-    expect(await anyTaskNameMatches(user, /10,000/i)).toBe(true)
+    expect(await anyTaskNameMatches(user, /100,000/i)).toBe(true)
   })
 
   it('Grade 3 also carries forward Mental math, Lengths, Graphs & Data and Clock', async () => {

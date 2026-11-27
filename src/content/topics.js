@@ -110,7 +110,7 @@ export const TOPICS = [
   },
   {
     id: 'numbers-to-10000',
-    label: 'Numbers to 10,000',
+    label: 'Numbers to 100,000',
     icon: '🏢',
     color: 'var(--char-5)',
     grades: ['g3'],

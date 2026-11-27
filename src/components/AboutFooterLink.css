@@ -1,4 +1,5 @@
 .about-footer-link {
+  text-wrap: balance;
   color: var(--ink-soft);
   font-size: 0.85rem;
   font-weight: 600;

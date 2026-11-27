@@ -9,7 +9,8 @@ import { useBreakpoint } from '../../hooks/useBreakpoint'
 import { playWinJingle } from '../../audio/jingles'
 import './ResultsScreen.css'
 
-const RANK_TAGS = { 1: '🥇 1st', 2: '🥈 2nd', 3: '🥉 3rd' }
+const RANK_MEDALS = { 1: '🥇', 2: '🥈', 3: '🥉' }
+const RANK_ORDINALS = { 1: '1st', 2: '2nd', 3: '3rd' }
 
 // Standard competition ranking: tied scores share a rank, and the next
 // distinct score's rank skips ahead by the number of players tied above it.
@@ -36,7 +37,10 @@ function groupByRank(ranked) {
 
 function PodiumGroup({ players, rank }) {
   const tied = players.length > 1
-  const tag = tied ? `T-${RANK_TAGS[rank] ?? `${rank}th`}` : RANK_TAGS[rank] ?? `${rank}th`
+  // Medal first, then the (possibly tied) ordinal: "🥇 T-1st", not the
+  // garbled-looking "T-🥇 1st".
+  const ordinal = `${tied ? 'T-' : ''}${RANK_ORDINALS[rank] ?? `${rank}th`}`
+  const tag = RANK_MEDALS[rank] ? `${RANK_MEDALS[rank]} ${ordinal}` : ordinal
   return (
     // Tied players sit in a row, not stacked — stacking made a tied 2nd
     // place grow taller than 1st on narrow screens (audit P1-16).

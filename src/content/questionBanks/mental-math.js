@@ -131,6 +131,56 @@ export const MENTAL_MATH_BANK = {
       "prompt": "402 - 199 = 402 - 200 + 1 = ?",
       "choices": [201, 202, 203, 204],
       "answer": 203
+    },
+    {
+      "prompt": "397 + 45 = 400 + 45 - 3 = ?",
+      "choices": [442, 441, 443, 448],
+      "answer": 442
+    },
+    {
+      "prompt": "Use making-hundred: 286 + 25 = (286 + 14) + 11 = ?",
+      "choices": [311, 310, 301, 321],
+      "answer": 311
+    },
+    {
+      "prompt": "520 - 98 = 520 - 100 + 2 = ?",
+      "choices": [422, 418, 420, 412],
+      "answer": 422
+    },
+    {
+      "prompt": "604 - 597 = ? Count up from 597 to 604.",
+      "choices": [7, 6, 8, 13],
+      "answer": 7
+    },
+    {
+      "prompt": "199 + 57 = 200 + 57 - 1 = ?",
+      "choices": [256, 257, 258, 255],
+      "answer": 256
+    },
+    {
+      "prompt": "498 + 36 = 500 + 36 - 2 = ?",
+      "choices": [534, 532, 536, 538],
+      "answer": 534
+    },
+    {
+      "prompt": "263 - 99 = 263 - 100 + 1 = ?",
+      "choices": [164, 162, 163, 165],
+      "answer": 164
+    },
+    {
+      "prompt": "700 - 395 = ? Count up from 395 to 700.",
+      "choices": [305, 295, 315, 405],
+      "answer": 305
+    },
+    {
+      "prompt": "What is double 45?",
+      "choices": [90, 80, 95, 85],
+      "answer": 90
+    },
+    {
+      "prompt": "What is double 250?",
+      "choices": [500, 450, 550, 400],
+      "answer": 500
     }
   ]
 }

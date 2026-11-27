@@ -33,12 +33,14 @@ export const MULTIPLICATION_BANK = {
     {
       "prompt": "4 x 7 = 7 x ?",
       "choices": [4, 7, 11, 28],
-      "answer": 4
+      "answer": 4,
+      "visual": {"type":"array","emoji":"🍩","rows":4,"cols":7}
     },
     {
       "prompt": "3 x 9 = 9 x ?",
       "choices": [3, 9, 12, 27],
-      "answer": 3
+      "answer": 3,
+      "visual": {"type":"array","emoji":"⭐","rows":3,"cols":9}
     },
     {
       "prompt": "_ x 4 = 20. What is _?",

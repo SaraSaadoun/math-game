@@ -102,7 +102,7 @@
   justify-content: center;
   gap: var(--space-1);
   width: 100%;
-  min-height: clamp(7rem, 20vh, 10.5rem);
+  min-height: clamp(6rem, 18vh, 10.5rem);
   border: 2px dashed var(--border-soft);
   background: none;
   border-radius: var(--radius-lg);
@@ -171,4 +171,54 @@
 
 .setup-screen .about-footer-link {
   align-self: center;
+}
+
+/* Very short portrait phones (e.g. 320x568 iPhone SE 1st gen): a full page
+   of four player cards overflowed by ~40px, hiding Continue's footer. Drop
+   the subtitle (the title already says what this is) and shrink the card
+   avatars a touch so the whole screen fits again. */
+@media (max-height: 620px) and (orientation: portrait) {
+  .setup-subtitle {
+    display: none;
+  }
+
+  .player-card .char-avatar-lg {
+    width: 3rem;
+    height: 3rem;
+  }
+}
+
+/* Landscape phones (height is the limit, width is plentiful): the 2x2 card
+   grid plus the stacked hero overflowed a 375px-tall screen by ~150px.
+   One row of four cards and a slimmer hero fit it with no scrolling. */
+@media (max-height: 500px) and (orientation: landscape) {
+  .setup-subtitle {
+    display: none;
+  }
+
+  .setup-mascot {
+    width: clamp(36px, 10vh, 56px);
+  }
+
+  .setup-title {
+    font-size: clamp(1.2rem, 7vh, 1.8rem);
+  }
+
+  .player-grid,
+  .player-grid-pager {
+    max-width: 760px;
+  }
+
+  .player-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .add-player-btn {
+    min-height: clamp(5rem, 30vh, 8rem);
+  }
+
+  .player-card .char-avatar-lg {
+    width: clamp(2.4rem, 13vh, 3.5rem);
+    height: clamp(2.4rem, 13vh, 3.5rem);
+  }
 }

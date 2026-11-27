@@ -245,3 +245,29 @@
 .task-tile.is-selected .task-tile-icon {
   background: rgba(255, 255, 255, 0.25);
 }
+
+/* Landscape phones: the grade grid (2x2) and the stacked grade-detail view
+   both overflowed a 375px-tall screen. Use the width instead — grades in
+   one row of four, and the laptop's side-by-side grade-detail layout. */
+@media (max-height: 500px) and (orientation: landscape) {
+  .tile-grid {
+    grid-template-columns: repeat(4, 1fr);
+    max-width: 760px;
+  }
+
+  .grade-detail {
+    max-width: 760px;
+  }
+
+  .grade-detail-layout {
+    display: grid;
+    grid-template-columns: minmax(220px, 1fr) minmax(280px, 1.2fr);
+    gap: var(--space-4);
+    align-items: center;
+    width: 100%;
+  }
+
+  .select-tile {
+    min-height: clamp(3.6rem, 18vh, 6rem);
+  }
+}

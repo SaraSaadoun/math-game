@@ -1,143 +1,68 @@
+import { q, clock, clocks } from './visuals'
+
+// Reading the clock. Tier 1 = Grade 1 ch8 (on the hour, half past), tier 2
+// = Grade 2 ch4 (durations, minutes/hours), tier 3 = Grade 3 ch2 (time
+// before, minutes past, seconds). The clock face carries the time so
+// prompts stay a few words long.
 export const CLOCK_BANK = {
-  "1": [
-    {
-      "prompt": "The short hand points to 4 and the long hand points to 12. What time is it?",
-      "choices": ["4:00", "12:00", "4:30", "12:04"],
-      "answer": "4:00"
-    },
-    {
-      "prompt": "The short hand points to 9 and the long hand points to 12. What time is it?",
-      "choices": ["9:00", "12:00", "9:30", "12:09"],
-      "answer": "9:00"
-    },
-    {
-      "prompt": "It is 7:00. Where does the short hand point?",
-      "choices": ["7", "12", "3", "6"],
-      "answer": "7"
-    },
-    {
-      "prompt": "It is 11:00. Where does the long hand point?",
-      "choices": ["11", "6", "12", "3"],
-      "answer": "12"
-    },
-    {
-      "prompt": "The long hand points to 6 and the short hand is between 3 and 4. What time is it?",
-      "choices": ["3:00", "3:30", "4:00", "4:30"],
-      "answer": "3:30"
-    },
-    {
-      "prompt": "The long hand points to 6 and the short hand is between 8 and 9. What time is it?",
-      "choices": ["8:00", "8:30", "9:00", "9:30"],
-      "answer": "8:30"
-    },
-    {
-      "prompt": "Which is earlier, 2:00 or 5:00?",
-      "choices": ["2:00", "5:00", "4:00", "7:00"],
-      "answer": "2:00"
-    },
-    {
-      "prompt": "Which is later, 6:00 or 3:00?",
-      "choices": ["6:00", "3:00", "1:00", "9:00"],
-      "answer": "6:00"
-    },
-    {
-      "prompt": "The short hand points to 12 and the long hand points to 12. What time is it?",
-      "choices": ["12:00", "12:30", "6:00", "1:00"],
-      "answer": "12:00"
-    },
-    {
-      "prompt": "The short hand points to 1 and the long hand points to 12. What time is it?",
-      "choices": ["1:00", "12:01", "1:30", "12:00"],
-      "answer": "1:00"
-    }
+  1: [
+    q('What time is it?', ['4:00', '12:00', '4:30', '5:00'], '4:00', clock(4)),
+    q('What time is it?', ['9:00', '12:00', '9:30', '3:00'], '9:00', clock(9)),
+    q('What time is it?', ['12:00', '12:30', '6:00', '1:00'], '12:00', clock(12)),
+    q('What time is it?', ['1:00', '12:00', '1:30', '2:00'], '1:00', clock(1)),
+    q('What time is it?', ['6:00', '12:00', '6:30', '7:00'], '6:00', clock(6)),
+    q('What time is it?', ['7:00', '8:00', '7:30', '12:00'], '7:00', clock(7)),
+    q('What time is it?', ['10:00', '2:00', '10:30', '11:00'], '10:00', clock(10)),
+    q('What time is it?', ['2:00', '12:00', '2:30', '10:00'], '2:00', clock(2)),
+    q('What time is it?', ['3:00', '12:00', '3:30', '9:00'], '3:00', clock(3)),
+    q('What time is it?', ['5:00', '12:00', '5:30', '6:00'], '5:00', clock(5)),
+    q('What time is it?', ['11:00', '12:00', '11:30', '1:00'], '11:00', clock(11)),
+    q('What time is it?', ['3:30', '3:00', '4:00', '6:30'], '3:30', clock(3, 30)),
+    q('What time is it?', ['8:30', '8:00', '9:00', '6:30'], '8:30', clock(8, 30)),
+    q('What time is it?', ['11:30', '11:00', '12:00', '6:30'], '11:30', clock(11, 30)),
+    q('What time is it?', ['5:30', '5:00', '6:00', '6:30'], '5:30', clock(5, 30)),
+    q('It is 7:00. Where does the short hand point?', ['7', '12', '3', '6'], '7'),
+    q('It is 11:00. Where does the long hand point?', ['11', '6', '12', '3'], '12'),
+    q('It is 5:30. Where does the long hand point?', ['5', '6', '12', '3'], '6'),
   ],
-  "2": [
-    {
-      "prompt": "A movie starts at 3:00 and lasts 2 hours. What time does it end?",
-      "choices": ["4:00", "5:00", "6:00", "1:00"],
-      "answer": "5:00"
-    },
-    {
-      "prompt": "A trip starts at 10:00 and takes 3 hours. What time does it end?",
-      "choices": ["12:00", "1:00", "2:00", "3:00"],
-      "answer": "1:00"
-    },
-    {
-      "prompt": "School starts at 8:00 and ends at 1:00. How many hours is the school day?",
-      "choices": [4, 5, 6, 3],
-      "answer": 5
-    },
-    {
-      "prompt": "A class starts at 9:00 and ends at 11:00. How many hours did it last?",
-      "choices": [1, 2, 3, 4],
-      "answer": 2
-    },
-    {
-      "prompt": "1 hour = how many minutes?",
-      "choices": [100, 60, 30, 50],
-      "answer": 60
-    },
-    {
-      "prompt": "How many minutes are in 1 hour and 15 minutes?",
-      "choices": [60, 65, 75, 115],
-      "answer": 75
-    },
-    {
-      "prompt": "How many minutes are in 2 hours?",
-      "choices": [100, 110, 120, 200],
-      "answer": 120
-    },
-    {
-      "prompt": "A game starts at 4:00 and lasts 90 minutes. How many hours and minutes is that?",
-      "choices": ["1 hour 30 min", "1 hour", "2 hours", "30 min"],
-      "answer": "1 hour 30 min"
-    }
+  2: [
+    q('🎬 Starts now. Lasts 2 hours. When does it end?', ['4:00', '5:00', '6:00', '1:00'], '5:00', clock(3)),
+    q('🚌 Starts now. Takes 3 hours. When does it end?', ['12:00', '1:00', '2:00', '3:00'], '1:00', clock(10)),
+    q('🍽️ Starts now. Lasts 30 minutes. When does it end?', ['12:30', '1:00', '12:15', '1:30'], '12:30', clock(12)),
+    q('📚 Starts now. Lasts 45 minutes. When does it end?', ['8:45', '9:00', '8:30', '9:45'], '8:45', clock(8)),
+    q('⚽ Starts now. Lasts 1 hour. When does it end?', ['5:00', '4:30', '6:00', '3:00'], '5:00', clock(4)),
+    q('🎨 Starts now. Lasts 1 hour. When does it end?', ['3:30', '3:00', '4:00', '2:30'], '3:30', clock(2, 30)),
+    q('🛝 Starts now. Lasts 2 hours. When does it end?', ['11:00', '10:00', '12:00', '9:30'], '11:00', clock(9)),
+    q('😴 Starts now. Lasts 1 hour. When does it end?', ['2:30', '1:30', '3:00', '2:00'], '2:30', clock(1, 30)),
+    q('🏫 How many hours long was school?', [4, 5, 6, 3], 5, clocks([8, 0, 'Start'], [1, 0, 'End'])),
+    q('📖 How many hours long was the class?', [1, 2, 3, 4], 2, clocks([9, 0, 'Start'], [11, 0, 'End'])),
+    q('🚗 How long was the trip?', ['2 hours', '3 hours', '4 hours', '10 hours'], '3 hours', clocks([7, 0, 'Start'], [10, 0, 'End'])),
+    q('🎈 How long was the party?', ['30 minutes', '1 hour', '4 hours', '15 minutes'], '30 minutes', clocks([4, 0, 'Start'], [4, 30, 'End'])),
+    q('1 hour = ? minutes', [100, 60, 30, 50], 60),
+    q('2 hours = ? minutes', [100, 110, 120, 200], 120),
+    q('Half an hour = ? minutes', [15, 30, 50, 60], 30),
+    q('1 hour 15 minutes = ? minutes', [60, 65, 75, 115], 75),
+    q('90 minutes = ?', ['1 hour 30 min', '1 hour', '2 hours', '30 min'], '1 hour 30 min'),
+    q('1 day = ? hours', [12, 24, 60, 7], 24),
   ],
-  "3": [
-    {
-      "prompt": "A class ends at 10:00 and lasts 1 hour. What time did it start?",
-      "choices": ["8:00", "9:00", "11:00", "9:30"],
-      "answer": "9:00"
-    },
-    {
-      "prompt": "A movie ends at 6:00 and lasts 2 hours. What time did it start?",
-      "choices": ["3:00", "4:00", "5:00", "8:00"],
-      "answer": "4:00"
-    },
-    {
-      "prompt": "A trip ends at 3:00 and takes 3 hours. What time did it start?",
-      "choices": ["12:00", "1:00", "2:00", "6:00"],
-      "answer": "12:00"
-    },
-    {
-      "prompt": "It is 9:45. What time will it be in 30 minutes?",
-      "choices": ["10:00", "10:15", "10:30", "9:15"],
-      "answer": "10:15"
-    },
-    {
-      "prompt": "It is 11:50. What time will it be in 20 minutes?",
-      "choices": ["12:00", "12:10", "12:20", "11:30"],
-      "answer": "12:10"
-    },
-    {
-      "prompt": "How many seconds are in 1 minute?",
-      "choices": [10, 60, 100, 30],
-      "answer": 60
-    },
-    {
-      "prompt": "3 minutes = how many seconds?",
-      "choices": [60, 120, 180, 300],
-      "answer": 180
-    },
-    {
-      "prompt": "120 seconds = how many minutes?",
-      "choices": [1, 2, 3, 12],
-      "answer": 2
-    },
-    {
-      "prompt": "A bus leaves at 7:20 and the trip takes 40 minutes. What time does it arrive?",
-      "choices": ["7:40", "8:00", "8:20", "7:50"],
-      "answer": "8:00"
-    }
-  ]
+  3: [
+    q('📚 It ended now. It lasted 1 hour. When did it start?', ['8:00', '9:00', '11:00', '9:30'], '9:00', clock(10)),
+    q('🎬 It ended now. It lasted 2 hours. When did it start?', ['3:00', '4:00', '5:00', '8:00'], '4:00', clock(6)),
+    q('🚌 It ended now. It took 3 hours. When did it start?', ['12:00', '1:00', '2:00', '6:00'], '12:00', clock(3)),
+    q('⚽ It ended now. It lasted 45 minutes. When did it start?', ['5:00', '5:15', '4:45', '6:30'], '5:00', clock(5, 45)),
+    q('What time will it be in 30 minutes?', ['10:00', '10:15', '10:30', '9:15'], '10:15', clock(9, 45)),
+    q('What time will it be in 20 minutes?', ['12:00', '12:10', '12:20', '11:30'], '12:10', clock(11, 50)),
+    q('What time will it be in 35 minutes?', ['3:15', '3:05', '3:25', '2:55'], '3:15', clock(2, 40)),
+    q('🚌 Leaves now. The trip takes 40 minutes. Arrives at?', ['7:40', '8:00', '8:20', '7:50'], '8:00', clock(7, 20)),
+    q('What time was it 15 minutes ago?', ['3:55', '4:25', '3:45', '4:05'], '3:55', clock(4, 10)),
+    q('What time is it?', ['7:25', '5:35', '7:05', '8:25'], '7:25', clock(7, 25)),
+    q('What time is it?', ['3:50', '10:15', '4:50', '3:10'], '3:50', clock(3, 50)),
+    q('🏃 How many minutes did the race take?', [45, 35, 55, 65], 45, clocks([9, 10, 'Start'], [9, 55, 'End'])),
+    q('1 minute = ? seconds', [10, 60, 100, 30], 60),
+    q('3 minutes = ? seconds', [60, 120, 180, 300], 180),
+    q('120 seconds = ? minutes', [1, 2, 3, 12], 2),
+    q('4 minutes = ? seconds', [240, 400, 200, 140], 240),
+    q('2 minutes 10 seconds = ? seconds', [130, 210, 120, 70], 130),
+    q('Half a minute = ? seconds', [30, 50, 15, 60], 30),
+  ],
 }

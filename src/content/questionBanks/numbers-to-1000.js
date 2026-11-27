@@ -119,6 +119,24 @@ export const NUMBERS_TO_1000_BANK = {
       "prompt": "Which number is between 700 and 720?",
       "choices": [690, 710, 730, 650],
       "answer": 710
+    },
+    {
+      "prompt": "What number is this?",
+      "choices": [235, 532, 253, 325],
+      "answer": 235,
+      "visual": {"type":"blocks","hundreds":2,"tens":3,"ones":5}
+    },
+    {
+      "prompt": "What number is this?",
+      "choices": [406, 46, 460, 604],
+      "answer": 406,
+      "visual": {"type":"blocks","hundreds":4,"tens":0,"ones":6}
+    },
+    {
+      "prompt": "What number is this?",
+      "choices": [150, 105, 15, 510],
+      "answer": 150,
+      "visual": {"type":"blocks","hundreds":1,"tens":5,"ones":0}
     }
   ]
 }

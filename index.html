@@ -4,7 +4,24 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <meta name="theme-color" content="#fbf7ee" />
+    <!-- The app draws its own light and dark themes; tell mobile browsers not
+         to auto-darken (invert) it when the phone's system dark mode is on. -->
+    <meta name="color-scheme" content="only light" />
+    <meta name="theme-color" content="#fdfbff" />
+    <script>
+      // Apply the saved/system theme before first paint so phones in dark
+      // mode don't flash the light theme (mirrors src/theme/useTheme.js).
+      (function () {
+        var t = null
+        try { t = localStorage.getItem('mr-hamza-math-game:theme') } catch (e) {}
+        if (t !== 'light' && t !== 'dark') {
+          t = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+        }
+        document.documentElement.dataset.theme = t
+        document.querySelector('meta[name="color-scheme"]').content = 'only ' + t
+        document.querySelector('meta[name="theme-color"]').content = t === 'dark' ? '#0b0e2f' : '#fdfbff'
+      })()
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link

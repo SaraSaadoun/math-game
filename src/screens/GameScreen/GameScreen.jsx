@@ -3,8 +3,39 @@ import { useGameEngine } from '../../game/useGameEngine'
 import { CharacterAvatar } from '../../components/CharacterAvatar'
 import { getCharacter } from '../../content/characters'
 import { ScreenShell } from '../../components/ScreenShell'
+import { QuestionVisual } from '../../components/QuestionVisual'
 import { playCorrectJingle, playWrongJingle } from '../../audio/jingles'
 import './GameScreen.css'
+
+// Plain facts ("7 x 8") read best at hero size; longer prompts, and any
+// prompt sharing the card with a picture, step the type down so the card
+// still fits above the answers.
+function promptSizeClass(prompt, hasVisual) {
+  if (prompt.length > 90 || prompt.includes('\n')) return 'is-long'
+  if (hasVisual || prompt.length > 30) return 'is-medium'
+  return ''
+}
+
+const CHEERS = ['🎉 Great job!', '🌟 Super star!', '🚀 Awesome!', '🦄 Brilliant!', '🔥 On fire!', '🏆 Champion!', '💎 Amazing!']
+const ENCOURAGEMENTS = ['💪 Good try!', '🌈 So close!', '🙌 Keep going!', '🐢 Nice try!']
+const CONFETTI = ['🎉', '⭐', '✨', '🌟', '🎈', '💖', '🎊', '⭐']
+
+/** A cheer that changes from question to question but stays put while one is shown. */
+function pick(list, seed) {
+  return list[seed % list.length]
+}
+
+function ConfettiBurst() {
+  return (
+    <div className="cheer-burst" aria-hidden="true">
+      {CONFETTI.map((piece, i) => (
+        <span key={i} className="cheer-piece" style={{ '--a': `${(360 / CONFETTI.length) * i}deg`, '--i': i }}>
+          {piece}
+        </span>
+      ))}
+    </div>
+  )
+}
 
 export function GameScreen({ players, selection, onFinished, onExit }) {
   const engine = useGameEngine(players, selection)
@@ -82,9 +113,16 @@ export function GameScreen({ players, selection, onFinished, onExit }) {
 
       <div className="question-card">
         <span className="level-badge">Level {currentQuestion.difficulty}</span>
-        <p className="question-prompt" data-testid="question-prompt">
+        <QuestionVisual key={currentQuestion.key} visual={currentQuestion.visual} />
+        <p
+          className={`question-prompt ${promptSizeClass(currentQuestion.prompt, !!currentQuestion.visual)} ${
+            currentQuestion.visual?.type === 'vertical' ? 'visually-hidden' : ''
+          }`}
+          data-testid="question-prompt"
+        >
           {currentQuestion.prompt}
         </p>
+        {phase === 'correct' && <ConfettiBurst />}
         <div className="timer-track" aria-hidden="true">
           <div className={`timer-fill ${timeLeft <= 5 ? 'is-low' : ''}`} style={{ width: `${timePct}%` }} />
         </div>
@@ -136,10 +174,14 @@ export function GameScreen({ players, selection, onFinished, onExit }) {
 
       <p className="feedback" role="status">
         {phase === 'correct' && (
-          <span className="feedback-correct">🎉 Great job! {currentQuestion.answer} is right.</span>
+          <span className="feedback-correct">
+            {pick(CHEERS, questionNumber)} {currentQuestion.answer} is right.
+          </span>
         )}
         {phase === 'wrong' && (
-          <span className="feedback-wrong">💪 Good try — {currentQuestion.answer} was right.</span>
+          <span className="feedback-wrong">
+            {pick(ENCOURAGEMENTS, questionNumber)} {currentQuestion.answer} was right.
+          </span>
         )}
       </p>
     </ScreenShell>

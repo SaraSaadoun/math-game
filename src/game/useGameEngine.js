@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useReducer, useRef } from 'react'
 import { randInt } from '../content/generators/utils'
-import { pickQuestion } from '../content/questionBanks'
+import { pickQuestion, questionKey } from '../content/questionBanks'
+import { visualFor } from '../content/questionBanks/visuals'
 import { getTopic, topicsForGrade, difficultyForGrade } from '../content/topics'
 
 const FEEDBACK_DELAY_MS = 900
@@ -9,6 +10,18 @@ export const DEFAULT_TIME_PER_QUESTION = 30
 export const DEFAULT_NUMBER_OF_QUESTIONS = 5
 export const DEFAULT_DIFFICULTY = 2
 
+// The Easy/Medium/Hard pick (1/2/3) is relative to the chosen grade, not
+// an absolute bank tier: each bank tier is one grade's curriculum, so an
+// absolute override would serve a Grade 1 child Grade 2 work on "Medium"
+// (and a Grade 3 child Grade 1 work on "Easy"). Medium = the grade's own
+// tier, Easy = one tier back (review), Hard = one tier on (stretch);
+// pickQuestion then clamps to the tiers the topic's bank actually has.
+function tierForGrade(topic, gradeId, difficulty) {
+  const base = difficultyForGrade(topic, gradeId) ?? 1
+  if (difficulty == null) return base
+  return Math.min(3, Math.max(1, base + (difficulty - DEFAULT_DIFFICULTY)))
+}
+
 function resolveTopicAndDifficulty(selection) {
   if (selection.mode === 'topic') {
     return { topicId: selection.topicId, difficulty: selection.difficulty }
@@ -16,16 +29,23 @@ function resolveTopicAndDifficulty(selection) {
   if (selection.topicId === 'mixed') {
     const topics = topicsForGrade(selection.gradeId)
     const topic = topics[randInt(0, topics.length - 1)]
-    return { topicId: topic.id, difficulty: selection.difficulty ?? difficultyForGrade(topic, selection.gradeId) }
+    return { topicId: topic.id, difficulty: tierForGrade(topic, selection.gradeId, selection.difficulty) }
   }
   const topic = getTopic(selection.topicId)
-  return { topicId: selection.topicId, difficulty: selection.difficulty ?? difficultyForGrade(topic, selection.gradeId) }
+  return { topicId: selection.topicId, difficulty: tierForGrade(topic, selection.gradeId, selection.difficulty) }
 }
 
 function drawQuestion(selection, usedPrompts) {
   const { topicId, difficulty } = resolveTopicAndDifficulty(selection)
   const used = usedPrompts[topicId] ?? []
-  return { ...pickQuestion(topicId, difficulty, used), topicId, difficulty }
+  const question = pickQuestion(topicId, difficulty, used)
+  return {
+    ...question,
+    key: questionKey(question),
+    visual: visualFor(question, topicId, question.tier),
+    topicId,
+    difficulty: question.tier,
+  }
 }
 
 function makeInitialState(players, selection) {
@@ -62,7 +82,7 @@ function reducer(state, action) {
       const prevTopic = state.currentQuestion.topicId
       const usedPrompts = {
         ...state.usedPrompts,
-        [prevTopic]: [...(state.usedPrompts[prevTopic] ?? []), state.currentQuestion.prompt],
+        [prevTopic]: [...(state.usedPrompts[prevTopic] ?? []), state.currentQuestion.key],
       }
       const questionsAnswered = state.questionsAnswered + 1
       if (questionsAnswered >= state.totalQuestions) {

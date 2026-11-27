@@ -1,7 +1,8 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
 import { renderHook, act } from '@testing-library/react'
 import { useGameEngine } from './useGameEngine'
-import { topicsForGrade } from '../content/topics'
+import { topicsForGrade, TOPICS } from '../content/topics'
+import { BANKS } from '../content/questionBanks'
 
 const PLAYERS = [
   { id: 'p1', name: 'Alice', characterId: 'fox' },
@@ -103,11 +104,38 @@ describe('useGameEngine', () => {
     expect(result.current.phase).toBe('finished')
   })
 
-  it('an explicit difficulty overrides the grade-derived difficulty, even for a "mixed" grade selection', () => {
-    const selection = { mode: 'grade', gradeId: 'g1', topicId: 'addition', difficulty: 3 }
-    const { result } = renderHook(() => useGameEngine(PLAYERS, selection))
+  it("Medium (the default) serves the grade's own tier, not an absolute tier 2", () => {
+    const g1 = renderHook(() => useGameEngine(PLAYERS, { mode: 'grade', gradeId: 'g1', topicId: 'addition', difficulty: 2 }))
+    expect(g1.result.current.currentQuestion.difficulty).toBe(1)
 
-    expect(result.current.currentQuestion.difficulty).toBe(3)
+    const g3 = renderHook(() => useGameEngine(PLAYERS, { mode: 'grade', gradeId: 'g3', topicId: 'addition', difficulty: 2 }))
+    expect(g3.result.current.currentQuestion.difficulty).toBe(3)
+  })
+
+  it('Easy steps one tier back and Hard one tier on, relative to the grade', () => {
+    const easy = renderHook(() => useGameEngine(PLAYERS, { mode: 'grade', gradeId: 'g2', topicId: 'addition', difficulty: 1 }))
+    expect(easy.result.current.currentQuestion.difficulty).toBe(1)
+
+    const hard = renderHook(() => useGameEngine(PLAYERS, { mode: 'grade', gradeId: 'g2', topicId: 'addition', difficulty: 3 }))
+    expect(hard.result.current.currentQuestion.difficulty).toBe(3)
+
+    const g1Easy = renderHook(() => useGameEngine(PLAYERS, { mode: 'grade', gradeId: 'g1', topicId: 'addition', difficulty: 1 }))
+    expect(g1Easy.result.current.currentQuestion.difficulty).toBe(1)
+  })
+
+  it('never serves a missing tier: Hard on a single-tier topic stays on its only tier', () => {
+    const { result } = renderHook(() => useGameEngine(PLAYERS, { mode: 'grade', gradeId: 'g3', topicId: 'division', difficulty: 3 }))
+    expect(result.current.currentQuestion.difficulty).toBe(1)
+  })
+
+  it("every mixed question for a grade comes from that grade's own tier at Medium", () => {
+    for (let i = 0; i < 30; i++) {
+      const { result } = renderHook(() => useGameEngine(PLAYERS, { mode: 'grade', gradeId: 'g3', topicId: 'mixed', difficulty: 2 }))
+      const q = result.current.currentQuestion
+      const topic = TOPICS.find((t) => t.id === q.topicId)
+      const expected = Math.min(3, topic.grades.indexOf('g3') + 1)
+      expect(q.difficulty).toBe(Math.min(expected, Math.max(...Object.keys(BANKS[q.topicId]).map(Number))))
+    }
   })
 
   it('tracks which choice the current player selected, for per-choice feedback styling', () => {

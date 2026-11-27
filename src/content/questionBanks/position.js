@@ -1,84 +1,40 @@
+import { q, row } from './visuals'
+
+// Position — Grade 1 ch2: 1st/2nd/3rd..., left/right, before/after/between.
+// Answers are the pictures themselves, so a child who can't read the
+// animal's name yet can still play.
+
+const PETS = row('🐶', '🐱', '🐭', '🐰', '🐸')
+const WILD = row('🐢', '🐇', '🦊', '🐻')
+const FRUIT = row('🍎', '🍌', '🍇', '🍊')
+const DOTS = row('🔵', '🟢', '🟡', '🔴')
+const CARS = row('🚗', '🚕', '🚌', '🚓', '🚑')
+const SKY = row('⭐', '🌙', '☀️', '🌈')
+const CHICKS = row('🐥', '🐣', '🐤', '🦆')
+const SQUARES = row('🟥', '🟧', '🟨', '🟩', '🟦')
+const FOOD = row('🍕', '🍔', '🌮', '🍟')
+const ZOO = row('🦁', '🐯', '🐵', '🐼', '🐨')
+
 export const POSITION_BANK = {
-  "1": [
-    {
-      "prompt": "🐶🐱🐭🐰🐸 — which animal is 3rd from the left?",
-      "choices": ["dog", "cat", "mouse", "rabbit"],
-      "answer": "mouse"
-    },
-    {
-      "prompt": "🐶🐱🐭🐰🐸 — which animal is 1st from the left?",
-      "choices": ["dog", "cat", "mouse", "rabbit"],
-      "answer": "dog"
-    },
-    {
-      "prompt": "🐢🐇🦊🐻 — which animal is 1st?",
-      "choices": ["turtle", "rabbit", "fox", "bear"],
-      "answer": "turtle"
-    },
-    {
-      "prompt": "🐢🐇🦊🐻 — which animal is last?",
-      "choices": ["turtle", "rabbit", "fox", "bear"],
-      "answer": "bear"
-    },
-    {
-      "prompt": "🍎🍌🍇🍊 — what comes right before the grapes?",
-      "choices": ["apple", "banana", "orange", "grapes"],
-      "answer": "banana"
-    },
-    {
-      "prompt": "🍎🍌🍇🍊 — what comes right after the banana?",
-      "choices": ["apple", "banana", "grapes", "orange"],
-      "answer": "grapes"
-    },
-    {
-      "prompt": "🔵🟢🟡🔴 — what color is between green and red?",
-      "choices": ["blue", "green", "yellow", "red"],
-      "answer": "yellow"
-    },
-    {
-      "prompt": "🔵🟢🟡🔴 — what color is between blue and yellow?",
-      "choices": ["blue", "green", "yellow", "red"],
-      "answer": "green"
-    },
-    {
-      "prompt": "🚗🚕🚌🚓🚑 — what position is the bus in, counting from the left?",
-      "choices": ["1st", "2nd", "3rd", "4th"],
-      "answer": "3rd"
-    },
-    {
-      "prompt": "🚗🚕🚌🚓🚑 — what position is the ambulance in, counting from the left?",
-      "choices": ["2nd", "3rd", "4th", "5th"],
-      "answer": "5th"
-    },
-    {
-      "prompt": "⭐🌙☀️🌈 — which shape is last?",
-      "choices": ["star", "moon", "sun", "rainbow"],
-      "answer": "rainbow"
-    },
-    {
-      "prompt": "⭐🌙☀️🌈 — which shape is 2nd?",
-      "choices": ["star", "moon", "sun", "rainbow"],
-      "answer": "moon"
-    },
-    {
-      "prompt": "🐥🐣🐤🦆 — what comes right between the egg-chick and the duckling?",
-      "choices": ["chick (🐥)", "egg-chick (🐣)", "baby chick (🐤)", "duckling (🦆)"],
-      "answer": "baby chick (🐤)"
-    },
-    {
-      "prompt": "🟥🟧🟨🟩🟦 — which color is 4th from the left?",
-      "choices": ["red", "orange", "yellow", "green"],
-      "answer": "green"
-    },
-    {
-      "prompt": "🟥🟧🟨🟩🟦 — which color is 4th from the right?",
-      "choices": ["orange", "yellow", "green", "blue"],
-      "answer": "orange"
-    },
-    {
-      "prompt": "🍕🍔🌮🍟 — what comes right before the taco?",
-      "choices": ["pizza", "burger", "taco", "fries"],
-      "answer": "burger"
-    }
-  ]
+  1: [
+    q('Who is 3rd from the left?', ['🐶', '🐱', '🐭', '🐰'], '🐭', PETS),
+    q('Who is 1st from the left?', ['🐶', '🐱', '🐭', '🐸'], '🐶', PETS),
+    q('Who is 2nd from the right?', ['🐱', '🐭', '🐰', '🐸'], '🐰', PETS),
+    q('Who is last?', ['🐢', '🐇', '🦊', '🐻'], '🐻', WILD),
+    q('Who is 1st?', ['🐢', '🐇', '🦊', '🐻'], '🐢', WILD),
+    q('What is right before 🍇?', ['🍎', '🍌', '🍇', '🍊'], '🍌', FRUIT),
+    q('What is right after 🍌?', ['🍎', '🍌', '🍇', '🍊'], '🍇', FRUIT),
+    q('What is between 🟢 and 🔴?', ['🔵', '🟢', '🟡', '🔴'], '🟡', DOTS),
+    q('What is between 🔵 and 🟡?', ['🔵', '🟢', '🟡', '🔴'], '🟢', DOTS),
+    q('Where is the 🚌? Count from the left.', ['1st', '2nd', '3rd', '4th'], '3rd', CARS),
+    q('Where is the 🚑? Count from the left.', ['2nd', '3rd', '4th', '5th'], '5th', CARS),
+    q('Which is last?', ['⭐', '🌙', '☀️', '🌈'], '🌈', SKY),
+    q('Which is 2nd?', ['⭐', '🌙', '☀️', '🌈'], '🌙', SKY),
+    q('Who is 3rd from the left?', ['🐥', '🐣', '🐤', '🦆'], '🐤', CHICKS),
+    q('Which is 4th from the left?', ['🟧', '🟨', '🟩', '🟦'], '🟩', SQUARES),
+    q('Which is 4th from the right?', ['🟥', '🟧', '🟨', '🟩'], '🟧', SQUARES),
+    q('What is right before 🌮?', ['🍕', '🍔', '🌮', '🍟'], '🍔', FOOD),
+    q('Where is the 🐼? Count from the left.', ['2nd', '3rd', '4th', '5th'], '4th', ZOO),
+    q('Who is right after 🐯?', ['🦁', '🐯', '🐵', '🐼'], '🐵', ZOO),
+  ],
 }

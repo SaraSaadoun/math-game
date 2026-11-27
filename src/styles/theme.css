@@ -10,7 +10,12 @@
   as-is, so most components never had to change which variable they read.
 */
 :root {
-  color-scheme: light;
+  /* `only` forbids the browser from re-colouring the page itself. Without it,
+     phone browsers with system dark mode on (Chrome Android "auto dark",
+     Samsung Internet, some WebViews) algorithmically invert our light
+     palette into muddy, off-brand colours. The app ships its own dark theme
+     below, so we always want *our* colours, never the browser's guess. */
+  color-scheme: only light;
 
   /* Core palette */
   --cream: #fff8ea;      /* name-tag pills, soft chip backgrounds */
@@ -80,7 +85,7 @@
 /* Dark mode — deep indigo night version of the same gradient system.
    Toggled by setting data-theme="dark" on <html> (see src/theme/useTheme.js). */
 [data-theme='dark'] {
-  color-scheme: dark;
+  color-scheme: only dark;
 
   --cream: #201a46;
   --surface: #171333;

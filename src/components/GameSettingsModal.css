@@ -102,12 +102,17 @@
   font-weight: 600;
   color: var(--ink);
   font-size: 0.95rem;
+  /* The modal centers its text; a label that wraps on a narrow phone
+     ("Number of questions") must still read left-aligned next to its icon. */
+  text-align: left;
+  min-width: 0;
 }
 
 .settings-stepper {
   display: flex;
   align-items: center;
-  gap: 0.6rem;
+  gap: clamp(0.35rem, 1.5vw, 0.6rem);
+  flex-shrink: 0;
 }
 
 .settings-stepper button {

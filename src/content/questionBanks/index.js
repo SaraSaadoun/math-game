@@ -16,6 +16,9 @@ import { MULTIPLICATION_BANK } from './multiplication'
 import { NUMBERS_TO_10000_BANK } from './numbers-to-10000'
 import { DIVISION_BANK } from './division'
 import { randInt } from '../generators/utils'
+import { questionKey } from './visuals'
+
+export { questionKey }
 
 export const BANKS = {
   addition: ADDITION_BANK,
@@ -39,17 +42,22 @@ export const BANKS = {
 
 /**
  * Picks a question for `topicId`/`difficulty` from its curated bank,
- * avoiding anything in `usedPrompts` (this game's already-shown questions
- * for that topic) until the whole tier has been seen, at which point it
+ * avoiding anything in `usedPrompts` (the `questionKey`s of this game's
+ * already-shown questions for that topic) until the whole tier has been seen, at which point it
  * starts cycling again — so a child replaying the same task doesn't see an
  * obvious immediate repeat, but the bank doesn't need to be infinite.
  */
 export function pickQuestion(topicId, difficulty, usedPrompts = []) {
   const bank = BANKS[topicId]
   if (!bank) throw new Error(`No question bank registered for topic "${topicId}"`)
-  const tier = bank[difficulty] ?? bank[1]
+  // A topic may not define every tier (e.g. a single-grade topic only has
+  // tier 1): fall back to the nearest tier *below* the request, so asking
+  // for tier 3 of a 1-2 bank serves tier 2 rather than dropping to tier 1.
+  let tierKey = Math.max(1, Math.min(3, Number(difficulty) || 1))
+  while (tierKey > 1 && !bank[tierKey]) tierKey--
+  const tier = bank[tierKey]
 
-  const unseen = tier.filter((q) => !usedPrompts.includes(q.prompt))
+  const unseen = tier.filter((q) => !usedPrompts.includes(questionKey(q)))
   const pool = unseen.length > 0 ? unseen : tier
-  return pool[randInt(0, pool.length - 1)]
+  return { ...pool[randInt(0, pool.length - 1)], tier: tierKey }
 }

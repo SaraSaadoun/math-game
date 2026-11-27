@@ -11,194 +11,118 @@ export const ADDITION_BANK = {
       "answer": 8
     },
     {
-      "prompt": "Mona has 4 balloons. Dad gives her 3 more. How many balloons does she have now?",
+      "prompt": "Mona has 4 🎈. She gets 3 more. How many?",
       "choices": [6, 7, 8, 5],
-      "answer": 7
+      "answer": 7,
+      "visual": {"type":"groups","emoji":"🎈","a":4,"op":"+","b":3}
     },
     {
-      "prompt": "There are 5 ducks in the pond. 2 more join them. How many ducks are there now?",
+      "prompt": "5 ducks swim. 2 more come. How many now?",
       "choices": [6, 7, 8, 9],
-      "answer": 7
+      "answer": 7,
+      "visual": {"type":"groups","emoji":"🦆","a":5,"op":"+","b":2}
     },
     {
       "prompt": "4 + 2",
-      "choices": [
-        1,
-        15,
-        7,
-        6
-      ],
-      "answer": 6
+      "choices": [1, 15, 7, 6],
+      "answer": 6,
+      "visual": {"type":"groups","emoji":"🍓","a":4,"op":"+","b":2}
     },
     {
       "prompt": "9 + 6",
-      "choices": [
-        15,
-        17,
-        12,
-        20
-      ],
+      "choices": [15, 17, 12, 20],
       "answer": 15
     },
     {
       "prompt": "9 + 5",
-      "choices": [
-        11,
-        9,
-        17,
-        14
-      ],
+      "choices": [11, 9, 17, 14],
       "answer": 14
     },
     {
       "prompt": "2 + 4",
-      "choices": [
-        6,
-        4,
-        5,
-        8
-      ],
-      "answer": 6
+      "choices": [6, 4, 5, 8],
+      "answer": 6,
+      "visual": {"type":"groups","emoji":"🐟","a":2,"op":"+","b":4}
     },
     {
       "prompt": "1 + 1",
-      "choices": [
-        6,
-        3,
-        2,
-        11
-      ],
-      "answer": 2
+      "choices": [6, 3, 2, 11],
+      "answer": 2,
+      "visual": {"type":"groups","emoji":"🍪","a":1,"op":"+","b":1}
     },
     {
       "prompt": "8 + 8",
-      "choices": [
-        6,
-        14,
-        15,
-        16
-      ],
+      "choices": [6, 14, 15, 16],
       "answer": 16
     },
     {
       "prompt": "3 + 2",
-      "choices": [
-        13,
-        5,
-        6,
-        2
-      ],
-      "answer": 5
+      "choices": [13, 5, 6, 2],
+      "answer": 5,
+      "visual": {"type":"groups","emoji":"🌸","a":3,"op":"+","b":2}
     },
     {
       "prompt": "2 + 7",
-      "choices": [
-        9,
-        15,
-        10,
-        19
-      ],
+      "choices": [9, 15, 10, 19],
       "answer": 9
     },
     {
       "prompt": "10 + 1",
-      "choices": [
-        11,
-        6,
-        17,
-        13
-      ],
+      "choices": [11, 6, 17, 13],
       "answer": 11
     },
     {
       "prompt": "2 + 5",
-      "choices": [
-        6,
-        10,
-        7,
-        16
-      ],
-      "answer": 7
+      "choices": [6, 10, 7, 16],
+      "answer": 7,
+      "visual": {"type":"groups","emoji":"⭐","a":2,"op":"+","b":5}
     },
     {
       "prompt": "8 + 10",
-      "choices": [
-        18,
-        15,
-        23,
-        10
-      ],
+      "choices": [18, 15, 23, 10],
       "answer": 18
     },
     {
       "prompt": "7 + 9",
-      "choices": [
-        18,
-        20,
-        16,
-        26
-      ],
+      "choices": [18, 20, 16, 26],
       "answer": 16
     },
     {
       "prompt": "5 + 6",
-      "choices": [
-        12,
-        11,
-        15,
-        4
-      ],
+      "choices": [12, 11, 15, 4],
       "answer": 11
     },
     {
       "prompt": "9 + 8",
-      "choices": [
-        7,
-        23,
-        17,
-        12
-      ],
+      "choices": [7, 23, 17, 12],
       "answer": 17
     },
     {
       "prompt": "1 + 5",
-      "choices": [
-        13,
-        3,
-        6,
-        9
-      ],
-      "answer": 6
+      "choices": [13, 3, 6, 9],
+      "answer": 6,
+      "visual": {"type":"groups","emoji":"🍩","a":1,"op":"+","b":5}
     },
     {
       "prompt": "1 + 9",
-      "choices": [
-        1,
-        9,
-        10,
-        7
-      ],
+      "choices": [1, 9, 10, 7],
       "answer": 10
     },
     {
       "prompt": "10 + 3",
-      "choices": [
-        9,
-        21,
-        13,
-        20
-      ],
+      "choices": [9, 21, 13, 20],
       "answer": 13
     },
     {
       "prompt": "6 + 9",
-      "choices": [
-        15,
-        14,
-        21,
-        25
-      ],
+      "choices": [15, 14, 21, 25],
       "answer": 15
+    },
+    {
+      "prompt": "3 cats play. 5 more come. How many cats now?",
+      "choices": [7, 8, 9, 6],
+      "answer": 8,
+      "visual": {"type":"groups","emoji":"🐱","a":3,"op":"+","b":5}
     }
   ],
   "2": [
@@ -214,364 +138,184 @@ export const ADDITION_BANK = {
     },
     {
       "prompt": "23 + 37",
-      "choices": [
-        60,
-        65,
-        58,
-        69
-      ],
+      "choices": [60, 65, 58, 69],
       "answer": 60
     },
     {
       "prompt": "24 + 21",
-      "choices": [
-        49,
-        41,
-        39,
-        45
-      ],
+      "choices": [49, 41, 39, 45],
       "answer": 45
     },
     {
-      "prompt": "5 + 32",
-      "choices": [
-        45,
-        37,
-        35,
-        44
-      ],
-      "answer": 37
+      "prompt": "406 + 187",
+      "choices": [593, 583, 603, 493],
+      "answer": 593
     },
     {
       "prompt": "29 + 27",
-      "choices": [
-        48,
-        49,
-        56,
-        50
-      ],
+      "choices": [48, 49, 56, 50],
       "answer": 56
     },
     {
-      "prompt": "10 + 9",
-      "choices": [
-        18,
-        19,
-        26,
-        24
-      ],
-      "answer": 19
+      "prompt": "345 + 238",
+      "choices": [583, 573, 593, 483],
+      "answer": 583
     },
     {
-      "prompt": "8 + 16",
-      "choices": [
-        27,
-        16,
-        20,
-        24
-      ],
-      "answer": 24
+      "prompt": "Omar has 156 stickers. He gets 127 more. How many now?",
+      "choices": [283, 273, 293, 183],
+      "answer": 283
     },
     {
       "prompt": "48 + 45",
-      "choices": [
-        95,
-        84,
-        102,
-        93
-      ],
+      "choices": [95, 84, 102, 93],
       "answer": 93
     },
     {
-      "prompt": "9 + 31",
-      "choices": [
-        34,
-        40,
-        44,
-        39
-      ],
-      "answer": 40
+      "prompt": "523 + 199",
+      "choices": [722, 712, 822, 732],
+      "answer": 722
     },
     {
       "prompt": "41 + 22",
-      "choices": [
-        69,
-        63,
-        56,
-        53
-      ],
+      "choices": [69, 63, 56, 53],
       "answer": 63
     },
     {
       "prompt": "50 + 15",
-      "choices": [
-        66,
-        67,
-        70,
-        65
-      ],
+      "choices": [66, 67, 70, 65],
       "answer": 65
     },
     {
-      "prompt": "9 + 16",
-      "choices": [
-        33,
-        32,
-        34,
-        25
-      ],
-      "answer": 25
+      "prompt": "264 + 315",
+      "choices": [579, 589, 569, 479],
+      "answer": 579
     },
     {
-      "prompt": "29 + 10",
-      "choices": [
-        43,
-        39,
-        37,
-        40
-      ],
-      "answer": 39
+      "prompt": "57 + 36",
+      "choices": [93, 83, 92, 94],
+      "answer": 93
     },
     {
-      "prompt": "6 + 40",
-      "choices": [
-        41,
-        45,
-        46,
-        56
-      ],
-      "answer": 46
+      "prompt": "68 + 27",
+      "choices": [95, 85, 96, 94],
+      "answer": 95
     },
     {
       "prompt": "31 + 46",
-      "choices": [
-        77,
-        70,
-        85,
-        74
-      ],
+      "choices": [77, 70, 85, 74],
       "answer": 77
     },
     {
       "prompt": "49 + 12",
-      "choices": [
-        65,
-        55,
-        61,
-        60
-      ],
+      "choices": [65, 55, 61, 60],
       "answer": 61
     },
     {
       "prompt": "49 + 24",
-      "choices": [
-        73,
-        76,
-        68,
-        71
-      ],
+      "choices": [73, 76, 68, 71],
       "answer": 73
     },
     {
       "prompt": "14 + 18",
-      "choices": [
-        26,
-        37,
-        28,
-        32
-      ],
+      "choices": [26, 37, 28, 32],
       "answer": 32
     },
     {
-      "prompt": "10 + 16",
-      "choices": [
-        35,
-        17,
-        23,
-        26
-      ],
-      "answer": 26
+      "prompt": "🐔 245 chickens and 🦆 168 ducks. How many birds?",
+      "choices": [413, 403, 313, 423],
+      "answer": 413
     }
   ],
   "3": [
     {
       "prompt": "18 + 163",
-      "choices": [
-        186,
-        181,
-        183,
-        177
-      ],
+      "choices": [186, 181, 183, 177],
       "answer": 181
     },
     {
       "prompt": "88 + 97",
-      "choices": [
-        177,
-        175,
-        180,
-        185
-      ],
+      "choices": [177, 175, 180, 185],
       "answer": 185
     },
     {
       "prompt": "168 + 116",
-      "choices": [
-        284,
-        274,
-        279,
-        292
-      ],
+      "choices": [284, 274, 279, 292],
       "answer": 284
     },
     {
       "prompt": "187 + 140",
-      "choices": [
-        318,
-        327,
-        331,
-        317
-      ],
+      "choices": [318, 327, 331, 317],
       "answer": 327
     },
     {
-      "prompt": "90 + 22",
-      "choices": [
-        116,
-        115,
-        112,
-        104
-      ],
-      "answer": 112
+      "prompt": "📒 1265 sold in May and 2389 in June. How many in all?",
+      "choices": [3654, 3554, 3644, 3754],
+      "answer": 3654
     },
     {
       "prompt": "11 + 179",
-      "choices": [
-        190,
-        191,
-        181,
-        200
-      ],
+      "choices": [190, 191, 181, 200],
       "answer": 190
     },
     {
-      "prompt": "19 + 29",
-      "choices": [
-        43,
-        39,
-        48,
-        42
-      ],
-      "answer": 48
+      "prompt": "2708 + 1594",
+      "choices": [4302, 4202, 4312, 3302],
+      "answer": 4302
     },
     {
       "prompt": "195 + 61",
-      "choices": [
-        256,
-        261,
-        248,
-        249
-      ],
+      "choices": [256, 261, 248, 249],
       "answer": 256
     },
     {
       "prompt": "68 + 111",
-      "choices": [
-        170,
-        187,
-        176,
-        179
-      ],
+      "choices": [170, 187, 176, 179],
       "answer": 179
     },
     {
       "prompt": "86 + 176",
-      "choices": [
-        255,
-        262,
-        265,
-        266
-      ],
+      "choices": [255, 262, 265, 266],
       "answer": 262
     },
     {
       "prompt": "103 + 25",
-      "choices": [
-        120,
-        128,
-        137,
-        123
-      ],
+      "choices": [120, 128, 137, 123],
       "answer": 128
     },
     {
       "prompt": "67 + 150",
-      "choices": [
-        217,
-        220,
-        221,
-        225
-      ],
+      "choices": [217, 220, 221, 225],
       "answer": 217
     },
     {
       "prompt": "85 + 68",
-      "choices": [
-        153,
-        144,
-        146,
-        145
-      ],
+      "choices": [153, 144, 146, 145],
       "answer": 153
     },
     {
       "prompt": "172 + 147",
-      "choices": [
-        313,
-        319,
-        321,
-        316
-      ],
+      "choices": [313, 319, 321, 316],
       "answer": 319
     },
     {
       "prompt": "111 + 78",
-      "choices": [
-        189,
-        191,
-        197,
-        182
-      ],
+      "choices": [189, 191, 197, 182],
       "answer": 189
     },
     {
       "prompt": "130 + 185",
-      "choices": [
-        311,
-        314,
-        315,
-        318
-      ],
+      "choices": [311, 314, 315, 318],
       "answer": 315
     },
     {
       "prompt": "90 + 168",
-      "choices": [
-        249,
-        267,
-        258,
-        248
-      ],
+      "choices": [249, 267, 258, 248],
       "answer": 258
     },
     {
       "prompt": "174 + 187",
-      "choices": [
-        351,
-        368,
-        354,
-        361
-      ],
+      "choices": [351, 368, 354, 361],
       "answer": 361
     },
     {

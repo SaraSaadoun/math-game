@@ -16,14 +16,16 @@ export const DIVISION_BANK = {
       "answer": 5
     },
     {
-      "prompt": "18 sweets are shared equally among 3 children. How many does each child get?",
+      "prompt": "18 sweets are shared equally by 3 kids. How many each?",
       "choices": [5, 6, 7, 9],
-      "answer": 6
+      "answer": 6,
+      "visual": {"type":"share","emoji":"🍬","total":18,"people":["👧","👦","👧"]}
     },
     {
-      "prompt": "24 pencils are shared equally among 4 students. How many pencils does each student get?",
+      "prompt": "24 pencils are shared equally by 4 kids. How many each?",
       "choices": [5, 6, 7, 8],
-      "answer": 6
+      "answer": 6,
+      "visual": {"type":"share","emoji":"✏️","total":24,"people":["👦","👧","👦","👧"]}
     },
     {
       "prompt": "Since 6 x 7 = 42, what is 42 ÷ 7?",
@@ -36,14 +38,16 @@ export const DIVISION_BANK = {
       "answer": 5
     },
     {
-      "prompt": "A rope is 24 m. Another is 6 m. How many times longer is the first rope?",
+      "prompt": "How many times longer is rope A than rope B?",
       "choices": [2, 3, 4, 6],
-      "answer": 4
+      "answer": 4,
+      "visual": {"type":"compare","items":[{"icon":"🪢","label":"A: 24 m"},{"icon":"🪢","label":"B: 6 m"}]}
     },
     {
-      "prompt": "A ribbon is 30 cm. Another is 5 cm. How many times longer is the first ribbon?",
+      "prompt": "How many times longer is ribbon A than B?",
       "choices": [5, 6, 7, 25],
-      "answer": 6
+      "answer": 6,
+      "visual": {"type":"compare","items":[{"icon":"🎀","label":"A: 30 cm"},{"icon":"🎀","label":"B: 5 cm"}]}
     },
     {
       "prompt": "32 ÷ 8 = ?",
@@ -71,19 +75,22 @@ export const DIVISION_BANK = {
       "answer": "5 x 4 + 3 = 23"
     },
     {
-      "prompt": "22 apples are packed into bags of 5. How many full bags, and how many apples are left over?",
+      "prompt": "22 apples go in bags of 5. Full bags? Left over?",
       "choices": ["4 bags, 2 left", "4 bags, 1 left", "5 bags, 0 left", "3 bags, 7 left"],
-      "answer": "4 bags, 2 left"
+      "answer": "4 bags, 2 left",
+      "visual": {"type":"count","emoji":"🍎","n":22,"perRow":5}
     },
     {
-      "prompt": "19 pencils are shared among 4 children, as equally as possible. How many does each get, and how many are left over?",
+      "prompt": "Share 19 pencils among 4 kids. Each gets? Left over?",
       "choices": ["4 each, 3 left", "4 each, 2 left", "5 each, 0 left", "4 each, 1 left"],
-      "answer": "4 each, 3 left"
+      "answer": "4 each, 3 left",
+      "visual": {"type":"count","emoji":"✏️","n":19,"perRow":4}
     },
     {
-      "prompt": "29 chairs are arranged into rows of 6. How many full rows, and how many chairs are left over?",
+      "prompt": "29 chairs in rows of 6. Full rows? Left over?",
       "choices": ["4 rows, 5 left", "5 rows, 0 left", "4 rows, 4 left", "5 rows, 4 left"],
-      "answer": "4 rows, 5 left"
+      "answer": "4 rows, 5 left",
+      "visual": {"type":"count","emoji":"🪑","n":29,"perRow":6}
     },
     {
       "prompt": "26 ÷ 7 = ?",
