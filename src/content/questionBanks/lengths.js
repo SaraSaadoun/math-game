@@ -87,5 +87,47 @@ export const LENGTHS_BANK = {
       "choices": [10, 100, 1000, 1],
       "answer": 100
     }
+  ],
+  "3": [
+    {
+      "prompt": "1 km = how many meters?",
+      "choices": [10, 100, 1000, 10000],
+      "answer": 1000
+    },
+    {
+      "prompt": "3 km = how many meters?",
+      "choices": [300, 3000, 30000, 30],
+      "answer": 3000
+    },
+    {
+      "prompt": "A road is 2 km long. Another is 1800 m long. Which is longer?",
+      "choices": ["the 2 km road", "the 1800 m road", "they're equal", "neither"],
+      "answer": "the 2 km road"
+    },
+    {
+      "prompt": "2500 m = how many km and meters?",
+      "choices": ["2 km 500 m", "25 km", "2 km 50 m", "250 km"],
+      "answer": "2 km 500 m"
+    },
+    {
+      "prompt": "Route A is 900 m, route B is 1 km. Which route is shorter?",
+      "choices": ["route A", "route B", "they're equal", "neither"],
+      "answer": "route A"
+    },
+    {
+      "prompt": "A train travels 5 km, then 3 km more. How many km in total?",
+      "choices": [7, 8, 15, 2],
+      "answer": 8
+    },
+    {
+      "prompt": "A road is 4 km. Another is 4000 m. Which is longer?",
+      "choices": ["the 4 km road", "the 4000 m road", "they're equal", "neither"],
+      "answer": "they're equal"
+    },
+    {
+      "prompt": "A cyclist rides 6 km in the morning and 2 km in the evening. How many km in total?",
+      "choices": [4, 6, 8, 12],
+      "answer": 8
+    }
   ]
 }
